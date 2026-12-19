@@ -18,6 +18,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+main section[id] { scroll-margin-top: 100px; }
 body {
   margin: 0;
   font-family: "DM Sans", sans-serif;
@@ -59,9 +60,17 @@ img { display: block; max-width: 100%; }
   color: #fff; background: var(--red); font-size: 17px;
 }
 .brand-dot { color: var(--red); }
-.desktop-nav { display: flex; align-items: center; gap: 3px; }
-.desktop-nav a { padding: 10px 13px; border-radius: 999px; color: var(--muted); font-size: 14px; }
-.desktop-nav a:hover, .desktop-nav a.active { color: var(--text); background: var(--surface-soft); }
+.desktop-nav { display: flex; align-items: center; gap: 6px; }
+.desktop-nav a {
+  position: relative; padding: 10px 14px; color: var(--muted); font-size: 15px; font-weight: 500;
+  transition: color .25s;
+}
+.desktop-nav a::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent-red); transform: translateX(-50%) scale(0); transition: transform .3s var(--ease);
+}
+.desktop-nav a:hover, .desktop-nav a.active { color: var(--text); }
+.desktop-nav a.active::after { transform: translateX(-50%) scale(1); }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
 .language-switch {
   display: flex; align-items: center; height: 42px; padding: 4px;
@@ -164,7 +173,7 @@ img { display: block; max-width: 100%; }
 .trust-track b { color: var(--accent-red); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-.about-section, .services-section, .work-section, .process-section, .contact-section {
+.about-section, .services-section, .work-section, .testimonials-section, .blog-section, .process-section, .contact-section {
   width: min(1260px, calc(100% - 40px)); margin-inline: auto;
 }
 .about-section {
@@ -251,6 +260,27 @@ img { display: block; max-width: 100%; }
 .project-meta b {
   display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%;
 }
+
+.testimonials-section, .blog-section { padding: 70px 0 120px; }
+.testimonial-grid, .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.testimonial-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 28px; margin: 0;
+  padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface);
+}
+.testimonial-card blockquote { margin: 0; font-size: 17px; line-height: 1.6; }
+.testimonial-card blockquote::before { content: "“"; display: block; color: var(--accent-red); font: 600 44px/1 "Manrope", sans-serif; }
+.testimonial-card figcaption { display: grid; gap: 4px; }
+.testimonial-card figcaption span { color: var(--muted); font-size: 13px; }
+.blog-card {
+  display: flex; flex-direction: column; gap: 12px; min-height: 260px; padding: 28px;
+  border: 1px solid var(--line); border-radius: 24px; background: var(--surface);
+  transition: transform .35s var(--ease), border-color .35s;
+}
+.blog-card:hover { transform: translateY(-6px); border-color: var(--red-light); }
+.blog-date { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.blog-card h3 { margin: 0; font: 600 22px "Manrope", sans-serif; letter-spacing: -.03em; }
+.blog-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.blog-read { margin-top: auto; color: var(--red); font-weight: 600; font-size: 14px; }
 
 .process-section {
   display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; padding-block: 100px;
@@ -340,7 +370,9 @@ footer > p { color: #aaa7a2; }
   .hero-button.secondary { display: none; }
   .trust-strip { height: 64px; }
   .trust-track span { padding-inline: 24px; }
-  .about-section, .services-section, .work-section, .process-section, .contact-section { width: calc(100% - 32px); }
+  .about-section, .services-section, .work-section, .testimonials-section, .blog-section, .process-section, .contact-section { width: calc(100% - 32px); }
+  .testimonial-grid, .blog-grid { grid-template-columns: 1fr; }
+  .testimonials-section, .blog-section { padding-block: 50px 80px; }
   .about-section { padding-block: 70px; }
   .about-card { min-height: 560px; padding: 38px 24px 0; }
   .about-card h2 { font-size: 42px; }

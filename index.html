@@ -21,11 +21,11 @@
         <span>Jeremie<span class="brand-dot">.</span></span>
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a class="active" href="#top" data-i18n="navHome">Home</a>
-        <a href="#about" data-i18n="navAbout">About</a>
+        <a class="active" href="#home" data-i18n="navHome">Home</a>
         <a href="#services" data-i18n="navServices">Services</a>
-        <a href="#work" data-i18n="navWork">Work</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#work" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#testimonials" data-i18n="navTestimonials">Testimonials</a>
+        <a href="#blog" data-i18n="navBlog">Blog</a>
       </nav>
       <div class="nav-actions">
         <div class="language-switch" aria-label="Language">
@@ -45,16 +45,16 @@
 
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav aria-label="Mobile navigation">
-      <a href="#top" data-i18n="navHome">Home</a>
-      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#home" data-i18n="navHome">Home</a>
       <a href="#services" data-i18n="navServices">Services</a>
-      <a href="#work" data-i18n="navWork">Work</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="#work" data-i18n="navPortfolio">Portfolio</a>
+      <a href="#testimonials" data-i18n="navTestimonials">Testimonials</a>
+      <a href="#blog" data-i18n="navBlog">Blog</a>
     </nav>
   </div>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="hello reveal" data-i18n-html="hello">Hello, I’m <strong>Jeremie</strong> <span>✦</span></p>
         <h1 id="hero-title" class="reveal" data-i18n-html="heroTitle">I turn ideas into useful<br><em>digital products.</em></h1>
@@ -183,6 +183,58 @@
             <b>↗</b>
           </div>
         </a>
+      </div>
+    </section>
+
+    <section class="testimonials-section" id="testimonials">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="testimonialsEyebrow">Testimonials</p>
+          <h2 data-i18n-html="testimonialsTitle">What people say<br><em>about working with me.</em></h2>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+          <figure class="testimonial-card reveal">
+            <blockquote data-i18n="testimonialPlaceholder">[Quote from a client or colleague]</blockquote>
+            <figcaption><strong data-i18n="testimonialName">[Name]</strong><span data-i18n="testimonialRole">[Role, company]</span></figcaption>
+          </figure>
+          <figure class="testimonial-card reveal">
+            <blockquote data-i18n="testimonialPlaceholder">[Quote from a client or colleague]</blockquote>
+            <figcaption><strong data-i18n="testimonialName">[Name]</strong><span data-i18n="testimonialRole">[Role, company]</span></figcaption>
+          </figure>
+          <figure class="testimonial-card reveal">
+            <blockquote data-i18n="testimonialPlaceholder">[Quote from a client or colleague]</blockquote>
+            <figcaption><strong data-i18n="testimonialName">[Name]</strong><span data-i18n="testimonialRole">[Role, company]</span></figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="blog-section" id="blog">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="blogEyebrow">Blog</p>
+          <h2 data-i18n-html="blogTitle">Notes from<br><em>what I build.</em></h2>
+        </div>
+      </div>
+      <div class="blog-grid">
+          <a class="blog-card reveal" href="#blog">
+            <span class="blog-date" data-i18n="blogDate">[Date]</span>
+            <h3 data-i18n="blogPostTitle">[Article title]</h3>
+            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
+            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
+          </a>
+          <a class="blog-card reveal" href="#blog">
+            <span class="blog-date" data-i18n="blogDate">[Date]</span>
+            <h3 data-i18n="blogPostTitle">[Article title]</h3>
+            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
+            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
+          </a>
+          <a class="blog-card reveal" href="#blog">
+            <span class="blog-date" data-i18n="blogDate">[Date]</span>
+            <h3 data-i18n="blogPostTitle">[Article title]</h3>
+            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
+            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
+          </a>
       </div>
     </section>
 

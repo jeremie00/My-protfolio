@@ -9,7 +9,11 @@ const themeIcon = themeButton.querySelector(".theme-icon");
 
 const translations = {
   en: {
-    navHome: "Home", navAbout: "About", navServices: "Services", navWork: "Work", navContact: "Contact",
+    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog",
+    testimonialsEyebrow: "Testimonials", testimonialsTitle: "What people say<br><em>about working with me.</em>",
+    testimonialPlaceholder: "[Quote from a client or colleague]", testimonialName: "[Name]", testimonialRole: "[Role, company]",
+    blogEyebrow: "Blog", blogTitle: "Notes from<br><em>what I build.</em>",
+    blogDate: "[Date]", blogPostTitle: "[Article title]", blogPostExcerpt: "[Two-line summary of the article.]", blogRead: "Read article ↗",
     startProject: "Start a project", hello: "Hello, I’m <strong>Jeremie</strong> <span>✦</span>",
     heroTitle: "I turn ideas into useful<br><em>digital products.</em>",
     heroProof: "Full-stack development · Product design · Creative technology",
@@ -40,7 +44,11 @@ const translations = {
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
   fr: {
-    navHome: "Accueil", navAbout: "À propos", navServices: "Services", navWork: "Réalisations", navContact: "Contact",
+    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog",
+    testimonialsEyebrow: "Témoignages", testimonialsTitle: "Ce qu’on dit<br><em>de mon travail.</em>",
+    testimonialPlaceholder: "[Citation d’un client ou d’un collègue]", testimonialName: "[Nom]", testimonialRole: "[Poste, entreprise]",
+    blogEyebrow: "Blog", blogTitle: "Notes sur<br><em>ce que je construis.</em>",
+    blogDate: "[Date]", blogPostTitle: "[Titre de l’article]", blogPostExcerpt: "[Résumé de l’article en deux lignes.]", blogRead: "Lire l’article ↗",
     startProject: "Démarrer un projet", hello: "Bonjour, je suis <strong>Jeremie</strong> <span>✦</span>",
     heroTitle: "Je transforme les idées en<br><em>produits utiles.</em>",
     heroProof: "Développement full-stack · Design produit · Technologie créative",
