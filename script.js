@@ -9,8 +9,9 @@ const themeIcon = themeButton.querySelector(".theme-icon");
 
 const translations = {
   en: {
-    expEyebrow: "Experience", expTitle: "Where I’ve worked<br><em>and what I’ve built.</em>",
-    cvDownload: "Download my CV", eduTitle: "Education", stackTitle: "Tools I use",
+    expEyebrow: "Experience", expTitle: "Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span>",
+    expLead: "On-site or remote, for teams in Africa, Europe and the Americas.",
+    openTitle: "Open to opportunities", openSub: "Permanent, freelance or contract · 100% remote", cvDownload: "Download my CV",
     navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Testimonials",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Site audit",
@@ -59,8 +60,9 @@ const translations = {
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
   fr: {
-    expEyebrow: "Parcours", expTitle: "Où j’ai travaillé<br><em>et ce que j’ai construit.</em>",
-    cvDownload: "Télécharger mon CV", eduTitle: "Formation", stackTitle: "Mes outils",
+    expEyebrow: "Parcours", expTitle: "Dev fullstack<br>depuis 5 ans,<br><span>sécurité dans l’ADN.</span>",
+    expLead: "En présentiel comme en remote, pour des équipes en Afrique, en Europe et en Amérique.",
+    openTitle: "Ouvert aux opportunités", openSub: "CDI, freelance ou mission · 100 % remote", cvDownload: "Télécharger mon CV",
     navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Témoignages",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Audit de site",
@@ -111,58 +113,43 @@ const translations = {
 };
 
 // ---- Experience (home page) ----------------------------------------------
-// Fill in your real jobs here, most recent first. Each text has an English
-// and a French version. Delete any entry you don't need.
+// Most recent first. "points" are the achievements shown when a card opens:
+// replace the bracketed text with what you did. Leave a list empty to hide it.
 const experience = [
-  {
-    period: { en: "[2024 – Present]", fr: "[2024 – Aujourd’hui]" },
-    role: { en: "[Job title]", fr: "[Intitulé du poste]" },
-    company: "[Company]",
-    location: "[City, Country]",
-    points: {
-      en: ["[What you did, with a result if you have one]", "[A second achievement]"],
-      fr: ["[Ce que vous avez fait, avec un résultat si possible]", "[Une deuxième réalisation]"]
-    },
-    tags: ["[Tool]", "[Tool]"]
-  },
-  {
-    period: { en: "[2022 – 2024]", fr: "[2022 – 2024]" },
-    role: { en: "[Job title]", fr: "[Intitulé du poste]" },
-    company: "[Company]",
-    location: "[City, Country]",
-    points: {
-      en: ["[What you did, with a result if you have one]"],
-      fr: ["[Ce que vous avez fait, avec un résultat si possible]"]
-    },
-    tags: ["[Tool]"]
-  },
-  {
-    period: { en: "[2021 – 2022]", fr: "[2021 – 2022]" },
-    role: { en: "[Internship]", fr: "[Stage]" },
-    company: "[Company]",
-    location: "[City, Country]",
-    points: {
-      en: ["[What you did, with a result if you have one]"],
-      fr: ["[Ce que vous avez fait, avec un résultat si possible]"]
-    },
-    tags: []
-  }
+  { company: "Iservices", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
+    period: { en: "Jan 2026 · Mar 2026", fr: "Jan 2026 · Mar 2026" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
+  { company: "Studena", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
+    period: { en: "Sep 2025 · Jan 2026", fr: "Sep 2025 · Jan 2026" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
+  { company: "Rapides Services", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "onsite",
+    period: { en: "Jul 2025 · Sep 2025", fr: "Juil 2025 · Sep 2025" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
+  { company: "CyberAfrik", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
+    period: { en: "2024 · 2025", fr: "2024 · 2025" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
+  { company: "Pal Africa", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "multisite",
+    period: { en: "2024 · 2025", fr: "2024 · 2025" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
+  { company: "ZooCloud · Iwaju Tech", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
+    period: { en: "2024", fr: "2024" },
+    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] }
 ];
+
+const workModes = {
+  en: { remote: "Remote", onsite: "On-site", multisite: "Multi-site" },
+  fr: { remote: "Télétravail", onsite: "Présentiel", multisite: "Multi-sites" }
+};
 
 const education = [
-  {
-    period: "[2018 – 2021]",
-    degree: { en: "[Degree, field of study]", fr: "[Diplôme, domaine d’études]" },
-    school: "[School or university]"
-  }
+  { icon: "🎓", label: { en: "Bachelor’s degree · Computer Systems & Software", fr: "Licence · Système Informatique & Logiciel" } },
+  { icon: "◉", label: { en: "Scientific baccalaureate · Series D", fr: "Baccalauréat Scientifique · Série D" } }
 ];
 
-// From the tools listed on the GitHub profile README.
-const stack = ["Java", "Spring", "Angular", "TypeScript", "JavaScript", "Python", "PHP", "PostgreSQL",
-  "MySQL", "Oracle", "Docker", "Linux", "Git", "Grafana", "Postman", "Figma", "Bootstrap", "HTML5"];
-
-// Path to your CV as a PDF, e.g. "assets/cv-jeremie.pdf". The download button stays hidden while empty.
+// Path to your CV as a PDF, e.g. "assets/cv-jeremie.pdf", and your LinkedIn profile URL.
+// Each button stays hidden while its value is empty.
 const CV_FILE = "";
+const LINKEDIN_URL = "";
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -170,26 +157,45 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) =>
 function renderExperience(language) {
   const list = document.getElementById("experienceList");
   if (!list) return;
-  list.innerHTML = experience.map((job) => `
-    <li class="timeline-item">
-      <span class="timeline-period">${escapeHtml(job.period[language])}</span>
-      <div class="timeline-body">
-        <h3>${escapeHtml(job.role[language])}</h3>
-        <p class="timeline-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</p>
-        <ul>${job.points[language].map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
-        ${job.tags.length ? `<div class="timeline-tags">${job.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+  const openLabel = language === "fr" ? "Voir le détail" : "Show details";
+  list.innerHTML = experience.map((job, index) => {
+    const points = job.points[language];
+    return `
+    <li class="job-card">
+      <button class="job-head" type="button" aria-expanded="false" aria-controls="job-${index}">
+        <span class="job-initial" aria-hidden="true">${escapeHtml(job.company.charAt(0))}</span>
+        <span class="job-main">
+          <strong>${escapeHtml(job.company)}</strong>
+          <small>${escapeHtml(job.role[language])} · ${escapeHtml(workModes[language][job.mode])}</small>
+          <small class="job-period-mobile">${escapeHtml(job.period[language])}</small>
+        </span>
+        <span class="job-period">${escapeHtml(job.period[language])}</span>
+        <span class="job-toggle" aria-hidden="true">+</span>
+        <span class="visually-hidden">${openLabel}</span>
+      </button>
+      <div class="job-details" id="job-${index}" hidden>
+        ${points.length ? `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}
+        ${job.tags.length ? `<div class="job-tags">${job.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
       </div>
-    </li>`).join("");
+    </li>`;
+  }).join("");
 
-  document.getElementById("educationList").innerHTML = education.map((item) => `
-    <li><span>${escapeHtml(item.period)}</span><strong>${escapeHtml(item.degree[language])}</strong><small>${escapeHtml(item.school)}</small></li>`).join("");
-  document.getElementById("stackList").innerHTML = stack.map((tool) => `<li>${escapeHtml(tool)}</li>`).join("");
+  list.querySelectorAll(".job-head").forEach((button) => {
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      button.closest(".job-card").classList.toggle("open", open);
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
+    });
+  });
+
+  document.getElementById("educationList").innerHTML = education.map((item) =>
+    `<li><span aria-hidden="true">${escapeHtml(item.icon)}</span> ${escapeHtml(item.label[language])}</li>`).join("");
 
   const cvButton = document.getElementById("cvButton");
-  if (CV_FILE) {
-    cvButton.href = CV_FILE;
-    cvButton.hidden = false;
-  }
+  if (CV_FILE) { cvButton.href = CV_FILE; cvButton.hidden = false; }
+  const linkedinButton = document.getElementById("linkedinButton");
+  if (LINKEDIN_URL) { linkedinButton.href = LINKEDIN_URL; linkedinButton.hidden = false; }
 }
 
 const savedLanguage = localStorage.getItem("language");
