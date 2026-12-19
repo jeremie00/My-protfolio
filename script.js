@@ -9,6 +9,8 @@ const themeIcon = themeButton.querySelector(".theme-icon");
 
 const translations = {
   en: {
+    expEyebrow: "Experience", expTitle: "Where I’ve worked<br><em>and what I’ve built.</em>",
+    cvDownload: "Download my CV", eduTitle: "Education", stackTitle: "Tools I use",
     navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Testimonials",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Site audit",
@@ -57,6 +59,8 @@ const translations = {
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
   fr: {
+    expEyebrow: "Parcours", expTitle: "Où j’ai travaillé<br><em>et ce que j’ai construit.</em>",
+    cvDownload: "Télécharger mon CV", eduTitle: "Formation", stackTitle: "Mes outils",
     navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Témoignages",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Audit de site",
@@ -106,6 +110,88 @@ const translations = {
   }
 };
 
+// ---- Experience (home page) ----------------------------------------------
+// Fill in your real jobs here, most recent first. Each text has an English
+// and a French version. Delete any entry you don't need.
+const experience = [
+  {
+    period: { en: "[2024 – Present]", fr: "[2024 – Aujourd’hui]" },
+    role: { en: "[Job title]", fr: "[Intitulé du poste]" },
+    company: "[Company]",
+    location: "[City, Country]",
+    points: {
+      en: ["[What you did, with a result if you have one]", "[A second achievement]"],
+      fr: ["[Ce que vous avez fait, avec un résultat si possible]", "[Une deuxième réalisation]"]
+    },
+    tags: ["[Tool]", "[Tool]"]
+  },
+  {
+    period: { en: "[2022 – 2024]", fr: "[2022 – 2024]" },
+    role: { en: "[Job title]", fr: "[Intitulé du poste]" },
+    company: "[Company]",
+    location: "[City, Country]",
+    points: {
+      en: ["[What you did, with a result if you have one]"],
+      fr: ["[Ce que vous avez fait, avec un résultat si possible]"]
+    },
+    tags: ["[Tool]"]
+  },
+  {
+    period: { en: "[2021 – 2022]", fr: "[2021 – 2022]" },
+    role: { en: "[Internship]", fr: "[Stage]" },
+    company: "[Company]",
+    location: "[City, Country]",
+    points: {
+      en: ["[What you did, with a result if you have one]"],
+      fr: ["[Ce que vous avez fait, avec un résultat si possible]"]
+    },
+    tags: []
+  }
+];
+
+const education = [
+  {
+    period: "[2018 – 2021]",
+    degree: { en: "[Degree, field of study]", fr: "[Diplôme, domaine d’études]" },
+    school: "[School or university]"
+  }
+];
+
+// From the tools listed on the GitHub profile README.
+const stack = ["Java", "Spring", "Angular", "TypeScript", "JavaScript", "Python", "PHP", "PostgreSQL",
+  "MySQL", "Oracle", "Docker", "Linux", "Git", "Grafana", "Postman", "Figma", "Bootstrap", "HTML5"];
+
+// Path to your CV as a PDF, e.g. "assets/cv-jeremie.pdf". The download button stays hidden while empty.
+const CV_FILE = "";
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function renderExperience(language) {
+  const list = document.getElementById("experienceList");
+  if (!list) return;
+  list.innerHTML = experience.map((job) => `
+    <li class="timeline-item">
+      <span class="timeline-period">${escapeHtml(job.period[language])}</span>
+      <div class="timeline-body">
+        <h3>${escapeHtml(job.role[language])}</h3>
+        <p class="timeline-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</p>
+        <ul>${job.points[language].map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
+        ${job.tags.length ? `<div class="timeline-tags">${job.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+      </div>
+    </li>`).join("");
+
+  document.getElementById("educationList").innerHTML = education.map((item) => `
+    <li><span>${escapeHtml(item.period)}</span><strong>${escapeHtml(item.degree[language])}</strong><small>${escapeHtml(item.school)}</small></li>`).join("");
+  document.getElementById("stackList").innerHTML = stack.map((tool) => `<li>${escapeHtml(tool)}</li>`).join("");
+
+  const cvButton = document.getElementById("cvButton");
+  if (CV_FILE) {
+    cvButton.href = CV_FILE;
+    cvButton.hidden = false;
+  }
+}
+
 const savedLanguage = localStorage.getItem("language");
 const initialLanguage = savedLanguage === "fr" ? "fr" : "en";
 
@@ -143,6 +229,7 @@ function applyLanguage(language) {
   document.querySelectorAll(".trust-track span").forEach((span, index) => {
     span.textContent = trustValues[index % trustValues.length];
   });
+  renderExperience(language);
   localStorage.setItem("language", language);
 }
 
