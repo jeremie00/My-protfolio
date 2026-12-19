@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Jeremie — full-stack developer building thoughtful digital products.">
+  <title>Jeremie | Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="titleServices">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Jeremie home">
+        <span class="brand-mark">J</span>
+        <span>Jeremie<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a class="active" aria-current="page" href="services.html" data-i18n="navServices">Services</a>
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="audit.html" data-i18n="navAudit">Site audit</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" class="language-option active" data-language="en">EN</button>
+          <button type="button" class="language-option" data-language="fr">FR</button>
+        </div>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a class="nav-cta" href="index.html#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a class="active" aria-current="page" href="services.html" data-i18n="navServices">Services</a>
+      <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+      <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+      <a href="blog.html" data-i18n="navBlog">Blog</a>
+      <a href="audit.html" data-i18n="navAudit">Site audit</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <section class="services-section" id="services">
+      <div class="section-heading page-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="servicesEyebrow">What I do</p>
+          <h1 data-i18n-html="servicesTitle">Built for the real world,<br><em>crafted with care.</em></h1>
+        </div>
+        <p data-i18n="servicesLead">One partner, from idea to launch.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <span class="service-number">01</span>
+          <div class="service-icon">⌘</div>
+          <h3 data-i18n="serviceWeb">Web applications</h3>
+          <p data-i18n="serviceWebDesc">Fast, scalable products with polished interfaces and dependable backends.</p>
+          <a href="index.html#contact" aria-label="Discuss web application work">↗</a>
+        </article>
+        <article class="service-card reveal">
+          <span class="service-number">02</span>
+          <div class="service-icon">◫</div>
+          <h3 data-i18n="serviceMobile">Mobile experiences</h3>
+          <p data-i18n="serviceMobileDesc">Responsive and intuitive experiences that feel natural on every screen.</p>
+          <a href="index.html#contact" aria-label="Discuss mobile experience work">↗</a>
+        </article>
+        <article class="service-card reveal">
+          <span class="service-number">03</span>
+          <div class="service-icon">✦</div>
+          <h3 data-i18n="serviceDesign">Product design</h3>
+          <p data-i18n="serviceDesignDesc">Clear user journeys, reusable systems and interfaces made to convert.</p>
+          <a href="index.html#contact" aria-label="Discuss product design work">↗</a>
+        </article>
+        <article class="service-card reveal">
+          <span class="service-number">04</span>
+          <div class="service-icon">⌁</div>
+          <h3 data-i18n="serviceApi">API & automation</h3>
+          <p data-i18n="serviceApiDesc">Reliable integrations and workflows that remove friction from operations.</p>
+          <a href="index.html#contact" aria-label="Discuss API and automation work">↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="process-section">
+      <div class="process-heading reveal">
+        <p class="eyebrow" data-i18n="processEyebrow">How I work</p>
+        <h2 data-i18n-html="processTitle">A simple process.<br><span>Serious outcomes.</span></h2>
+      </div>
+      <ol class="process-list">
+        <li class="reveal"><span>01</span><div><h3 data-i18n="stepDiscover">Discover</h3><p data-i18n="stepDiscoverDesc">Clarify the challenge, audience and success criteria.</p></div></li>
+        <li class="reveal"><span>02</span><div><h3 data-i18n="stepDesign">Design</h3><p data-i18n="stepDesignDesc">Shape the experience, system and technical direction.</p></div></li>
+        <li class="reveal"><span>03</span><div><h3 data-i18n="stepBuild">Build</h3><p data-i18n="stepBuildDesc">Develop, test and refine with steady feedback.</p></div></li>
+        <li class="reveal"><span>04</span><div><h3 data-i18n="stepLaunch">Launch</h3><p data-i18n="stepLaunchDesc">Ship with care, measure impact and keep improving.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
+    <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
+    <div class="footer-links">
+      <a href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@example.com">Email</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Jeremie</span>
+      <a href="#top" data-i18n="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

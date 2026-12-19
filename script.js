@@ -9,7 +9,19 @@ const themeIcon = themeButton.querySelector(".theme-icon");
 
 const translations = {
   en: {
-    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog",
+    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
+    titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Testimonials",
+    titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Site audit",
+    auditEyebrow: "Site audit", auditTitle: "Get your website<br><em>tested.</em>",
+    auditLead: "Send me your site’s address. I check speed, search visibility, accessibility and mobile display, then send you a report with the fixes to make first.",
+    auditPerf: "Performance", auditPerfDesc: "Load time, page weight and Core Web Vitals.",
+    auditSeo: "SEO", auditSeoDesc: "Titles, meta tags, page structure and indexing.",
+    auditA11y: "Accessibility", auditA11yDesc: "Contrast, keyboard navigation and image text alternatives.",
+    auditMobile: "Mobile", auditMobileDesc: "Layout and usability on phones and tablets.",
+    auditFormEyebrow: "Request an audit", auditFormTitle: "Which site<br><em>should I test?</em>",
+    auditFormLead: "Fill in the form. I’ll reply by email to confirm what I’ll check.",
+    auditUrlLabel: "Website address", auditChecksLabel: "What should I check?", auditNotesLabel: "Anything specific? (optional)",
+    auditSubmit: "Request my audit", auditThanks: "Thanks. This form is not connected to an email service yet, so your request was not sent.",
     testimonialsEyebrow: "Testimonials", testimonialsTitle: "What people say<br><em>about working with me.</em>",
     testimonialPlaceholder: "[Quote from a client or colleague]", testimonialName: "[Name]", testimonialRole: "[Role, company]",
     blogEyebrow: "Blog", blogTitle: "Notes from<br><em>what I build.</em>",
@@ -44,7 +56,19 @@ const translations = {
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
   fr: {
-    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog",
+    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
+    titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Témoignages",
+    titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Audit de site",
+    auditEyebrow: "Audit de site", auditTitle: "Faites tester<br><em>votre site.</em>",
+    auditLead: "Envoyez-moi l’adresse de votre site. Je vérifie la vitesse, le référencement, l’accessibilité et l’affichage mobile, puis je vous envoie un rapport avec les corrections à faire en priorité.",
+    auditPerf: "Performance", auditPerfDesc: "Temps de chargement, poids des pages et Core Web Vitals.",
+    auditSeo: "Référencement", auditSeoDesc: "Titres, balises meta, structure des pages et indexation.",
+    auditA11y: "Accessibilité", auditA11yDesc: "Contrastes, navigation au clavier et textes alternatifs des images.",
+    auditMobile: "Mobile", auditMobileDesc: "Affichage et ergonomie sur téléphone et tablette.",
+    auditFormEyebrow: "Demander un audit", auditFormTitle: "Quel site<br><em>dois-je tester ?</em>",
+    auditFormLead: "Remplissez le formulaire. Je vous réponds par e-mail pour confirmer ce que je vais vérifier.",
+    auditUrlLabel: "Adresse du site", auditChecksLabel: "Que dois-je vérifier ?", auditNotesLabel: "Un point précis ? (facultatif)",
+    auditSubmit: "Demander mon audit", auditThanks: "Merci. Ce formulaire n’est pas encore relié à un service e-mail, votre demande n’a donc pas été envoyée.",
     testimonialsEyebrow: "Témoignages", testimonialsTitle: "Ce qu’on dit<br><em>de mon travail.</em>",
     testimonialPlaceholder: "[Citation d’un client ou d’un collègue]", testimonialName: "[Nom]", testimonialRole: "[Poste, entreprise]",
     blogEyebrow: "Blog", blogTitle: "Notes sur<br><em>ce que je construis.</em>",
@@ -86,7 +110,7 @@ const initialLanguage = savedLanguage === "fr" ? "fr" : "en";
 function applyLanguage(language) {
   const dictionary = translations[language];
   document.documentElement.lang = language;
-  document.title = dictionary.pageTitle;
+  document.title = dictionary[body.dataset.title] || dictionary.pageTitle;
 
   const menuIsOpen = mobileMenu.classList.contains("open");
   menuButton.setAttribute("aria-label", menuIsOpen ? dictionary.menuClose : dictionary.menuOpen);
@@ -175,25 +199,18 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll(".desktop-nav a");
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-      });
-    }
-  });
-}, { rootMargin: "-35% 0px -55%", threshold: 0 });
-sections.forEach((section) => sectionObserver.observe(section));
 
-document.getElementById("contactForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const status = document.getElementById("formStatus");
-  const language = document.documentElement.lang === "fr" ? "fr" : "en";
-  status.textContent = translations[language].formThanks;
-  event.currentTarget.reset();
-});
+function handleForm(formId, statusId, messageKey) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const language = document.documentElement.lang === "fr" ? "fr" : "en";
+    document.getElementById(statusId).textContent = translations[language][messageKey];
+    form.reset();
+  });
+}
+handleForm("contactForm", "formStatus", "formThanks");
+handleForm("auditForm", "auditStatus", "auditThanks");
 
 applyLanguage(initialLanguage);
