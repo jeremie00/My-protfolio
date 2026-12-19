@@ -11,21 +11,23 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-title="pageTitle">
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="header" id="top">
     <div class="nav-shell">
-      <a class="brand" href="#top" aria-label="Jeremie home">
+      <a class="brand" href="index.html" aria-label="Jeremie home">
         <span class="brand-mark">J</span>
         <span>Jeremie<span class="brand-dot">.</span></span>
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a class="active" href="#top" data-i18n="navHome">Home</a>
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#services" data-i18n="navServices">Services</a>
-        <a href="#work" data-i18n="navWork">Work</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a class="active" aria-current="page" href="index.html" data-i18n="navHome">Home</a>
+        <a href="services.html" data-i18n="navServices">Services</a>
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a href="formations.html" data-i18n="navTraining">Training</a>
+        <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="audit.html" data-i18n="navAudit">Site audit</a>
       </nav>
       <div class="nav-actions">
         <div class="language-switch" aria-label="Language">
@@ -35,7 +37,7 @@
         <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark theme">
           <span class="theme-icon">◐</span>
         </button>
-        <a class="nav-cta" href="#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
+        <a class="nav-cta" href="index.html#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
         <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -45,59 +47,55 @@
 
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav aria-label="Mobile navigation">
-      <a href="#top" data-i18n="navHome">Home</a>
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#services" data-i18n="navServices">Services</a>
-      <a href="#work" data-i18n="navWork">Work</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
+      <a class="active" aria-current="page" href="index.html" data-i18n="navHome">Home</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+      <a href="formations.html" data-i18n="navTraining">Training</a>
+      <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+      <a href="blog.html" data-i18n="navBlog">Blog</a>
+      <a href="audit.html" data-i18n="navAudit">Site audit</a>
     </nav>
   </div>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="hello reveal" data-i18n-html="hello">Hello, I’m <strong>Jeremie</strong> <span>✦</span></p>
-        <h1 id="hero-title" class="reveal" data-i18n-html="heroTitle">I turn ideas into useful<br><em>digital products.</em></h1>
+        <h1 id="hero-title" class="reveal" data-i18n-html="heroTitle">I turn ideas into useful <br><em>digital products.</em></h1>
         <p class="hero-proof reveal" data-i18n="heroProof">Full-stack development · Product design · Creative technology</p>
       </div>
-
       <div class="hero-stage reveal">
         <span class="stage-arc" aria-hidden="true"></span>
         <img class="hero-photo" src="assets/portrait.jpg" alt="Portrait of Jeremie">
-
         <div class="hero-actions">
-          <a class="hero-button primary" href="#contact"><span data-i18n="heroPrimary">Let’s work together</span> <span>↗</span></a>
-          <a class="hero-button secondary" href="#work" data-i18n="heroSecondary">View my work</a>
+          <a class="hero-button primary" href="index.html#contact"><span data-i18n="heroPrimary">Let’s work together</span> <span>↗</span></a>
+          <a class="hero-button secondary" href="portfolio.html" data-i18n="heroSecondary">View my work</a>
         </div>
-
         <div class="skill-chip left"><span>⌘</span> <b data-i18n="skillFullstack">Full-stack</b></div>
         <div class="skill-chip right"><span>✦</span> UI/UX</div>
-
         <div class="social-orbit" aria-label="Social links">
-          <a href="https://github.com/jeremie00" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
-          <a href="mailto:hello@example.com" aria-label="Email">@</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+          <a data-link="email" href="#" aria-label="Email" hidden>@</a>
+          <a data-link="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" hidden>in</a>
         </div>
       </div>
     </section>
-
     <div class="trust-strip" aria-label="Areas of experience">
       <div class="trust-track">
         <span>Web apps</span><b>✦</b><span>Mobile</span><b>✦</b><span>UI/UX</span><b>✦</b><span>API design</span><b>✦</b><span>Automation</span><b>✦</b>
         <span>Web apps</span><b>✦</b><span>Mobile</span><b>✦</b><span>UI/UX</span><b>✦</b><span>API design</span><b>✦</b><span>Automation</span><b>✦</b>
       </div>
     </div>
-
     <section class="about-section" id="about">
       <div class="about-card reveal">
         <p class="eyebrow" data-i18n="aboutEyebrow">About me</p>
         <h2 data-i18n-html="aboutTitle">Building with purpose.<br><span>Designed for people.</span></h2>
         <p class="about-lead" data-i18n="aboutLead">I’m a full-stack developer focused on creating fast, accessible and memorable digital experiences from first sketch to production.</p>
         <div class="about-buttons">
-          <a class="pill red" href="#work" data-i18n="aboutExperience">My experience</a>
-          <a class="pill white" href="#services" data-i18n="aboutServices">What I do</a>
+          <a class="pill red" href="#experience" data-i18n="aboutExperience">My experience</a>
+          <a class="pill white" href="services.html" data-i18n="aboutServices">What I do</a>
         </div>
-        <a class="latest-project" href="#work">
+        <a class="latest-project" href="portfolio.html">
           <img src="assets/project-web.jpg" alt="">
           <span><strong data-i18n="latestProject">Latest project: Creative dashboard platform</strong><small data-i18n="viewProject">View project ↗</small></span>
         </a>
@@ -105,87 +103,31 @@
       <div class="about-photo reveal">
         <img src="assets/portrait.jpg" alt="Jeremie at work">
         <div class="stats">
-          <div><strong>4+</strong><span data-i18n="yearsBuilding">Years building</span></div>
-          <div><strong>25+</strong><span data-i18n="projectsDelivered">Projects delivered</span></div>
+          <div><strong id="statYears">4+</strong><span data-i18n="yearsBuilding">Years building</span></div>
+          <div><strong id="statProjects">25+</strong><span data-i18n="projectsDelivered">Projects delivered</span></div>
         </div>
       </div>
     </section>
-
-    <section class="services-section" id="services">
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow" data-i18n="servicesEyebrow">What I do</p>
-          <h2 data-i18n-html="servicesTitle">Built for the real world,<br><em>crafted with care.</em></h2>
+    <section class="experience-section" id="experience">
+      <div class="experience-intro reveal">
+        <p class="exp-eyebrow"><span aria-hidden="true">↳</span> <span data-i18n="expEyebrow">Experience</span></p>
+        <h2 data-i18n-html="expTitle">Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span></h2>
+        <p class="exp-lead" data-i18n="expLead">On-site or remote, for teams in Africa, Europe and the Americas.</p>
+        <div class="availability" id="availability">
+          <img src="assets/portrait.jpg" alt="">
+          <div>
+            <p class="availability-title"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="openTitle">Open to opportunities</span></p>
+            <p class="availability-sub" id="availabilityText">Permanent, freelance or contract · 100% remote</p>
+          </div>
         </div>
-        <p data-i18n="servicesLead">One partner, from idea to launch.</p>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card reveal">
-          <span class="service-number">01</span>
-          <div class="service-icon">⌘</div>
-          <h3 data-i18n="serviceWeb">Web applications</h3>
-          <p data-i18n="serviceWebDesc">Fast, scalable products with polished interfaces and dependable backends.</p>
-          <a href="#contact" aria-label="Discuss web application work">↗</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-number">02</span>
-          <div class="service-icon">◫</div>
-          <h3 data-i18n="serviceMobile">Mobile experiences</h3>
-          <p data-i18n="serviceMobileDesc">Responsive and intuitive experiences that feel natural on every screen.</p>
-          <a href="#contact" aria-label="Discuss mobile experience work">↗</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-number">03</span>
-          <div class="service-icon">✦</div>
-          <h3 data-i18n="serviceDesign">Product design</h3>
-          <p data-i18n="serviceDesignDesc">Clear user journeys, reusable systems and interfaces made to convert.</p>
-          <a href="#contact" aria-label="Discuss product design work">↗</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-number">04</span>
-          <div class="service-icon">⌁</div>
-          <h3 data-i18n="serviceApi">API & automation</h3>
-          <p data-i18n="serviceApiDesc">Reliable integrations and workflows that remove friction from operations.</p>
-          <a href="#contact" aria-label="Discuss API and automation work">↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="work-section" id="work">
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow" data-i18n="workEyebrow">Selected work</p>
-          <h2 data-i18n-html="workTitle">Projects with<br><em>measurable impact.</em></h2>
+        <ul class="degree-list" id="educationList"></ul>
+        <div class="exp-actions">
+          <a class="exp-button primary" data-link="cv" href="#" download hidden><span data-i18n="cvDownload">Download my CV</span> <span aria-hidden="true">↳</span></a>
+          <a class="exp-button" data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn <span aria-hidden="true">↳</span></a>
         </div>
-        <a class="text-link" href="#contact"><span data-i18n="startSomething">Start something</span> <span>↗</span></a>
       </div>
-
-      <div class="project-grid">
-        <a class="project-card feature reveal" href="#contact">
-          <img src="assets/project-web.jpg" alt="Creative web application interface">
-          <div class="project-meta">
-            <div><span data-i18n="projectWeb">Web platform</span><h3 data-i18n="projectWorkspace">Creative workspace</h3></div>
-            <b>↗</b>
-          </div>
-        </a>
-        <a class="project-card reveal" href="#contact">
-          <img src="assets/project-mobile.jpg" alt="Mobile app interface on a desk">
-          <div class="project-meta">
-            <div><span data-i18n="projectMobile">Mobile experience</span><h3>Pulse Finance</h3></div>
-            <b>↗</b>
-          </div>
-        </a>
-        <a class="project-card reveal" href="#contact">
-          <img src="assets/project-security.jpg" alt="Developer working on secure software">
-          <div class="project-meta">
-            <div><span data-i18n="projectTools">Developer tools</span><h3>SecureFlow</h3></div>
-            <b>↗</b>
-          </div>
-        </a>
-      </div>
+      <ol class="job-list" id="experienceList"></ol>
     </section>
-
     <section class="process-section">
       <div class="process-heading reveal">
         <p class="eyebrow" data-i18n="processEyebrow">How I work</p>
@@ -198,7 +140,6 @@
         <li class="reveal"><span>04</span><div><h3 data-i18n="stepLaunch">Launch</h3><p data-i18n="stepLaunchDesc">Ship with care, measure impact and keep improving.</p></div></li>
       </ol>
     </section>
-
     <section class="contact-section" id="contact">
       <div class="contact-copy reveal">
         <p class="eyebrow" data-i18n="contactEyebrow">Let’s talk</p>
@@ -206,6 +147,7 @@
         <p data-i18n="contactLead">Tell me what you’re building. I’ll help turn it into a thoughtful, useful product.</p>
       </div>
       <form class="contact-form reveal" id="contactForm">
+        <input type="checkbox" name="botcheck" class="bot-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>
           <span data-i18n="nameLabel">Your name</span>
           <input type="text" name="name" placeholder="Jane Smith" required>
@@ -228,9 +170,9 @@
     <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
     <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
     <div class="footer-links">
-      <a href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:hello@example.com">Email</a>
+      <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a data-link="email" href="#" hidden>Email</a>
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Jeremie</span>

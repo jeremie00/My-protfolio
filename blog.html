@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Jeremie — full-stack developer building thoughtful digital products.">
+  <title>Jeremie | Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="titleBlog">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Jeremie home">
+        <span class="brand-mark">J</span>
+        <span>Jeremie<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="services.html" data-i18n="navServices">Services</a>
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a href="formations.html" data-i18n="navTraining">Training</a>
+        <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+        <a class="active" aria-current="page" href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="audit.html" data-i18n="navAudit">Site audit</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" class="language-option active" data-language="en">EN</button>
+          <button type="button" class="language-option" data-language="fr">FR</button>
+        </div>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a class="nav-cta" href="index.html#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+      <a href="formations.html" data-i18n="navTraining">Training</a>
+      <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+      <a class="active" aria-current="page" href="blog.html" data-i18n="navBlog">Blog</a>
+      <a href="audit.html" data-i18n="navAudit">Site audit</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <section class="blog-section" id="blog">
+      <div class="section-heading page-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="blogEyebrow">Blog</p>
+          <h1 data-i18n-html="blogTitle">Notes from<br><em>what I build.</em></h1>
+        </div>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
+    <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
+    <div class="footer-links">
+      <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a data-link="email" href="#" hidden>Email</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Jeremie</span>
+      <a href="#top" data-i18n="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

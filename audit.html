@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Jeremie — full-stack developer building thoughtful digital products.">
+  <title>Jeremie | Site audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="titleAudit">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Jeremie home">
+        <span class="brand-mark">J</span>
+        <span>Jeremie<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="services.html" data-i18n="navServices">Services</a>
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a href="formations.html" data-i18n="navTraining">Training</a>
+        <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a class="active" aria-current="page" href="audit.html" data-i18n="navAudit">Site audit</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" class="language-option active" data-language="en">EN</button>
+          <button type="button" class="language-option" data-language="fr">FR</button>
+        </div>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a class="nav-cta" href="index.html#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+      <a href="formations.html" data-i18n="navTraining">Training</a>
+      <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+      <a href="blog.html" data-i18n="navBlog">Blog</a>
+      <a class="active" aria-current="page" href="audit.html" data-i18n="navAudit">Site audit</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <section class="audit-section" id="audit">
+      <div class="section-heading page-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="auditEyebrow">Site audit</p>
+          <h1 data-i18n-html="auditTitle">Get your website<br><em>tested.</em></h1>
+        </div>
+        <p data-i18n="auditLead">Send me your site’s address. I check speed, search visibility, accessibility and mobile display, then send you a report with the fixes to make first.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card audit-card reveal">
+          <div class="service-icon">⚡</div>
+          <h3 data-i18n="auditPerf">Performance</h3>
+          <p data-i18n="auditPerfDesc">Load time, page weight and Core Web Vitals.</p>
+        </article>
+        <article class="service-card audit-card reveal">
+          <div class="service-icon">⌕</div>
+          <h3 data-i18n="auditSeo">SEO</h3>
+          <p data-i18n="auditSeoDesc">Titles, meta tags, page structure and indexing.</p>
+        </article>
+        <article class="service-card audit-card reveal">
+          <div class="service-icon">◎</div>
+          <h3 data-i18n="auditA11y">Accessibility</h3>
+          <p data-i18n="auditA11yDesc">Contrast, keyboard navigation and image text alternatives.</p>
+        </article>
+        <article class="service-card audit-card reveal">
+          <div class="service-icon">◫</div>
+          <h3 data-i18n="auditMobile">Mobile</h3>
+          <p data-i18n="auditMobileDesc">Layout and usability on phones and tablets.</p>
+        </article>
+      </div>
+      <div class="contact-section audit-request reveal">
+        <div class="contact-copy">
+          <p class="eyebrow" data-i18n="auditFormEyebrow">Request an audit</p>
+          <h2 data-i18n-html="auditFormTitle">Which site<br><em>should I test?</em></h2>
+          <p data-i18n="auditFormLead">Fill in the form. I’ll reply by email to confirm what I’ll check.</p>
+        </div>
+        <form class="contact-form" id="auditForm">
+        <input type="checkbox" name="botcheck" class="bot-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="full">
+            <span data-i18n="auditUrlLabel">Website address</span>
+            <input type="url" id="auditUrl" name="url" placeholder="https://" required>
+          </label>
+          <label>
+            <span data-i18n="nameLabel">Your name</span>
+            <input type="text" id="auditName" name="name" required>
+          </label>
+          <label>
+            <span data-i18n="emailLabel">Email address</span>
+            <input type="email" id="auditEmail" name="email" required>
+          </label>
+          <fieldset class="audit-checks full">
+            <legend data-i18n="auditChecksLabel">What should I check?</legend>
+            <label><input type="checkbox" name="checks" value="performance" checked> <span data-i18n="auditPerf">Performance</span></label>
+            <label><input type="checkbox" name="checks" value="seo" checked> <span data-i18n="auditSeo">SEO</span></label>
+            <label><input type="checkbox" name="checks" value="accessibility" checked> <span data-i18n="auditA11y">Accessibility</span></label>
+            <label><input type="checkbox" name="checks" value="mobile" checked> <span data-i18n="auditMobile">Mobile</span></label>
+          </fieldset>
+          <label class="full">
+            <span data-i18n="auditNotesLabel">Anything specific? (optional)</span>
+            <textarea id="auditNotes" name="notes"></textarea>
+          </label>
+          <button type="submit"><span data-i18n="auditSubmit">Request my audit</span> <span>↗</span></button>
+          <p class="form-status" id="auditStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
+    <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
+    <div class="footer-links">
+      <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a data-link="email" href="#" hidden>Email</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Jeremie</span>
+      <a href="#top" data-i18n="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

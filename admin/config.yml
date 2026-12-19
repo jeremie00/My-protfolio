@@ -1,0 +1,232 @@
+# Admin panel for the portfolio (Sveltia CMS).
+# Open /admin on the live site and sign in with a GitHub personal access token
+# that has read and write access to this repository's contents.
+# Every save becomes a commit on the branch below.
+
+backend:
+  name: github
+  repo: jeremie00/My-protfolio
+  branch: main
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}” from admin"
+    uploadMedia: "Upload “{{path}}” from admin"
+    deleteMedia: "Delete “{{path}}” from admin"
+
+media_folder: assets/uploads
+public_folder: assets/uploads
+
+collections:
+  - name: site
+    label: Site content
+    editor:
+      preview: false
+    files:
+
+      - name: settings
+        label: Settings, links and CV
+        file: content/settings.json
+        fields:
+          - { name: email, label: Contact email, widget: string, required: false, hint: "Shown as the Email link in the footer and hero." }
+          - { name: linkedin, label: LinkedIn profile URL, widget: string, required: false }
+          - { name: github, label: GitHub profile URL, widget: string, required: false }
+          - { name: cv, label: CV (PDF), widget: file, required: false, hint: "Upload your CV. The “Download my CV” button appears once a file is set." }
+          - { name: formAccessKey, label: Web3Forms access key, widget: string, required: false, hint: "From web3forms.com. Without it the forms send nothing." }
+          - name: stats
+            label: Numbers in the About section
+            widget: object
+            fields:
+              - { name: years, label: Years of experience (e.g. 3+), widget: string, required: false }
+              - { name: projects, label: Projects delivered (e.g. 15+), widget: string, required: false }
+          - { name: openToWork, label: Show “Open to opportunities”, widget: boolean, default: true }
+          - name: availability
+            label: Availability line
+            widget: object
+            fields:
+              - { name: en, label: English, widget: string, required: false }
+              - { name: fr, label: French, widget: string, required: false }
+
+      - name: experience
+        label: Experience and education
+        file: content/experience.json
+        fields:
+          - name: jobs
+            label: Jobs (most recent first)
+            label_singular: Job
+            widget: list
+            summary: "{{company}}"
+            fields:
+              - { name: company, label: Company, widget: string }
+              - name: role
+                label: Job title
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - name: mode
+                label: Work mode
+                widget: select
+                options:
+                  - { label: Remote / Télétravail, value: remote }
+                  - { label: On-site / Présentiel, value: onsite }
+                  - { label: Multi-site / Multi-sites, value: multisite }
+              - name: period
+                label: Dates
+                widget: object
+                fields:
+                  - { name: en, label: English (e.g. Jan 2026 · Mar 2026), widget: string }
+                  - { name: fr, label: French (e.g. Jan 2026 · Mar 2026), widget: string }
+              - name: points
+                label: Achievements (shown when the card opens)
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: list, required: false }
+                  - { name: fr, label: French, widget: list, required: false }
+              - { name: tags, label: Tools used, widget: list, required: false }
+          - name: education
+            label: Education
+            label_singular: Diploma
+            widget: list
+            fields:
+              - { name: icon, label: Icon (one character or emoji), widget: string, required: false }
+              - name: label
+                label: Diploma
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+
+      - name: courses
+        label: Training courses
+        file: content/courses.json
+        fields:
+          - name: courses
+            label: Courses
+            label_singular: Course
+            widget: list
+            summary: "{{title.en}}"
+            fields:
+              - { name: id, label: "Short ID (no spaces, unique)", widget: string, hint: "e.g. docker. Used by the interest form." }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - { label: Development, value: dev }
+                  - { label: Security, value: security }
+                  - { label: Tools, value: tools }
+              - name: level
+                label: Level
+                widget: select
+                options:
+                  - { label: Beginner, value: beginner }
+                  - { label: Intermediate, value: intermediate }
+                  - { label: Advanced, value: advanced }
+              - name: title
+                label: Title
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - name: outcome
+                label: What students leave with
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: text }
+                  - { name: fr, label: French, widget: text }
+              - name: prereq
+                label: Prerequisites
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - name: modules
+                label: Program modules
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: list }
+                  - { name: fr, label: French, widget: list }
+              - name: duration
+                label: Duration
+                widget: object
+                fields:
+                  - { name: en, label: English (e.g. 2 days), widget: string }
+                  - { name: fr, label: French (e.g. 2 jours), widget: string }
+              - name: price
+                label: Price
+                widget: object
+                fields:
+                  - { name: en, label: English (e.g. €450), widget: string }
+                  - { name: fr, label: French (e.g. 450 €), widget: string }
+
+      - name: projects
+        label: Portfolio projects
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: Projects (the first one is shown large)
+            label_singular: Project
+            widget: list
+            summary: "{{title.en}}"
+            fields:
+              - name: title
+                label: Title
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - name: category
+                label: Type (e.g. Web platform)
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - { name: image, label: Image, widget: image, required: false }
+              - { name: url, label: Link (live site or GitHub), widget: string, required: false }
+
+      - name: testimonials
+        label: Testimonials
+        file: content/testimonials.json
+        fields:
+          - name: testimonials
+            label: Testimonials
+            label_singular: Testimonial
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - name: quote
+                label: Quote
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: text }
+                  - { name: fr, label: French, widget: text }
+              - { name: name, label: Name, widget: string }
+              - name: role
+                label: Role and company
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+
+      - name: blog
+        label: Blog posts
+        file: content/blog.json
+        fields:
+          - name: posts
+            label: Posts (most recent first)
+            label_singular: Post
+            widget: list
+            summary: "{{title.en}}"
+            fields:
+              - name: title
+                label: Title
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: fr, label: French, widget: string }
+              - { name: date, label: "Date (as shown, e.g. Dec 2026)", widget: string, required: false }
+              - name: excerpt
+                label: Short summary
+                widget: object
+                fields:
+                  - { name: en, label: English, widget: text }
+                  - { name: fr, label: French, widget: text }
+              - { name: url, label: "Link to the full article (Medium, LinkedIn, dev.to…)", widget: string, required: false }

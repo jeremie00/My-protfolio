@@ -1,0 +1,164 @@
+{
+  "courses": [
+    {
+      "id": "fullstack",
+      "category": "dev",
+      "level": "intermediate",
+      "duration": {
+        "en": "[Duration]",
+        "fr": "[Durée]"
+      },
+      "price": {
+        "en": "[Price]",
+        "fr": "[Prix]"
+      },
+      "title": {
+        "en": "Full-stack web app with Spring Boot and Angular",
+        "fr": "Application web full-stack avec Spring Boot et Angular"
+      },
+      "outcome": {
+        "en": "You leave with a working app: REST API, database, Angular front end and login.",
+        "fr": "Vous repartez avec une application qui fonctionne : API REST, base de données, front Angular et connexion."
+      },
+      "prereq": {
+        "en": "Basics of Java and JavaScript.",
+        "fr": "Bases de Java et de JavaScript."
+      },
+      "modules": {
+        "en": [
+          "REST API with Spring Boot",
+          "PostgreSQL with JPA",
+          "Angular and TypeScript front end",
+          "JWT authentication",
+          "Deploy with Docker"
+        ],
+        "fr": [
+          "API REST avec Spring Boot",
+          "PostgreSQL avec JPA",
+          "Front-end Angular et TypeScript",
+          "Authentification JWT",
+          "Déploiement avec Docker"
+        ]
+      }
+    },
+    {
+      "id": "security",
+      "category": "security",
+      "level": "intermediate",
+      "duration": {
+        "en": "[Duration]",
+        "fr": "[Durée]"
+      },
+      "price": {
+        "en": "[Price]",
+        "fr": "[Prix]"
+      },
+      "title": {
+        "en": "Secure your web application (OWASP Top 10)",
+        "fr": "Sécuriser son application web (OWASP Top 10)"
+      },
+      "outcome": {
+        "en": "You find and fix the most common flaws in your own code.",
+        "fr": "Vous trouvez et corrigez les failles les plus courantes dans votre propre code."
+      },
+      "prereq": {
+        "en": "You already build web apps.",
+        "fr": "Vous développez déjà des applications web."
+      },
+      "modules": {
+        "en": [
+          "SQL injection and XSS",
+          "Authentication and sessions",
+          "Managing secrets",
+          "Security-focused code review",
+          "Testing your API with Postman"
+        ],
+        "fr": [
+          "Injections SQL et XSS",
+          "Authentification et sessions",
+          "Gestion des secrets",
+          "Revue de code orientée sécurité",
+          "Tester son API avec Postman"
+        ]
+      }
+    },
+    {
+      "id": "git",
+      "category": "tools",
+      "level": "beginner",
+      "duration": {
+        "en": "[Duration]",
+        "fr": "[Durée]"
+      },
+      "price": {
+        "en": "[Price]",
+        "fr": "[Prix]"
+      },
+      "title": {
+        "en": "Git and GitHub for teams",
+        "fr": "Git et GitHub en équipe"
+      },
+      "outcome": {
+        "en": "You work on a shared codebase without losing work or fearing conflicts.",
+        "fr": "Vous travaillez à plusieurs sur le même code sans perdre de travail ni craindre les conflits."
+      },
+      "prereq": {
+        "en": "None.",
+        "fr": "Aucun."
+      },
+      "modules": {
+        "en": [
+          "Commits and branches",
+          "Pull requests and code review",
+          "Resolving conflicts",
+          "First GitHub Actions workflow"
+        ],
+        "fr": [
+          "Commits et branches",
+          "Pull requests et revue de code",
+          "Résoudre les conflits",
+          "Premier workflow GitHub Actions"
+        ]
+      }
+    },
+    {
+      "id": "docker",
+      "category": "tools",
+      "level": "beginner",
+      "duration": {
+        "en": "[Duration]",
+        "fr": "[Durée]"
+      },
+      "price": {
+        "en": "[Price]",
+        "fr": "[Prix]"
+      },
+      "title": {
+        "en": "Docker for developers",
+        "fr": "Docker pour les développeurs"
+      },
+      "outcome": {
+        "en": "Your project runs the same way on every machine, with one command.",
+        "fr": "Votre projet tourne de la même façon sur toutes les machines, en une commande."
+      },
+      "prereq": {
+        "en": "Comfortable with the command line.",
+        "fr": "À l’aise avec la ligne de commande."
+      },
+      "modules": {
+        "en": [
+          "Images and containers",
+          "Writing a Dockerfile",
+          "Docker Compose for app + database",
+          "Good practices"
+        ],
+        "fr": [
+          "Images et conteneurs",
+          "Écrire un Dockerfile",
+          "Docker Compose pour l’app et la base",
+          "Bonnes pratiques"
+        ]
+      }
+    }
+  ]
+}
