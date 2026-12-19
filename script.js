@@ -51,7 +51,8 @@ const translations = {
     contactEyebrow: "Let’s talk", contactTitle: "Have an idea?<br><em>Let’s make it real.</em>",
     contactLead: "Tell me what you’re building. I’ll help turn it into a thoughtful, useful product.",
     nameLabel: "Your name", emailLabel: "Email address", messageLabel: "Tell me about the project",
-    sendInquiry: "Send inquiry", formThanks: "Thanks — this demo form is ready to connect to your email service.",
+    sendInquiry: "Send inquiry", formThanks: "This form is not connected to an email service yet, so your message was not sent.",
+    formSending: "Sending…", formSent: "Thanks, your message was sent. I’ll reply by email.", formError: "Sending failed. Please try again in a moment.",
     footerRole: "Full-stack developer & product builder.", backToTop: "Back to top ↑",
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
@@ -98,7 +99,8 @@ const translations = {
     contactEyebrow: "Parlons-en", contactTitle: "Une idée ?<br><em>Donnez-lui vie.</em>",
     contactLead: "Parlez-moi de votre projet. Je vous aiderai à créer un produit utile et réfléchi.",
     nameLabel: "Votre nom", emailLabel: "Adresse e-mail", messageLabel: "Parlez-moi du projet",
-    sendInquiry: "Envoyer la demande", formThanks: "Merci — ce formulaire de démonstration est prêt à être connecté à votre service e-mail.",
+    sendInquiry: "Envoyer la demande", formThanks: "Ce formulaire n’est pas encore relié à un service e-mail, votre message n’a donc pas été envoyé.",
+    formSending: "Envoi en cours…", formSent: "Merci, votre message est bien parti. Je vous réponds par e-mail.", formError: "L’envoi a échoué. Réessayez dans un instant.",
     footerRole: "Développeur full-stack & créateur de produits.", backToTop: "Retour en haut ↑",
     pageTitle: "Jeremie | Développeur Full-stack", menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu"
   }
@@ -200,17 +202,52 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
 
-function handleForm(formId, statusId, messageKey) {
+// Web3Forms access key (https://web3forms.com). It is meant to sit in front-end code:
+// it only lets the form send messages to the address it was created for.
+// Leave it empty and the forms say plainly that nothing was sent.
+const FORM_ACCESS_KEY = "";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+function handleForm(formId, statusId, notConfiguredKey, subject) {
   const form = document.getElementById(formId);
   if (!form) return;
-  form.addEventListener("submit", (event) => {
+  const status = document.getElementById(statusId);
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const language = document.documentElement.lang === "fr" ? "fr" : "en";
-    document.getElementById(statusId).textContent = translations[language][messageKey];
-    form.reset();
+    const dictionary = translations[document.documentElement.lang === "fr" ? "fr" : "en"];
+    if (!FORM_ACCESS_KEY) {
+      status.textContent = dictionary[notConfiguredKey];
+      return;
+    }
+
+    const data = new FormData(form);
+    const payload = { access_key: FORM_ACCESS_KEY, subject, from_name: data.get("name") || "Portfolio" };
+    for (const [key, value] of data) {
+      payload[key] = key in payload && key !== "subject" ? `${payload[key]}, ${value}` : value;
+    }
+
+    button.disabled = true;
+    status.textContent = dictionary.formSending;
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error(result.message || response.status);
+      status.textContent = dictionary.formSent;
+      form.reset();
+    } catch (error) {
+      status.textContent = dictionary.formError;
+    } finally {
+      button.disabled = false;
+    }
   });
 }
-handleForm("contactForm", "formStatus", "formThanks");
-handleForm("auditForm", "auditStatus", "auditThanks");
+handleForm("contactForm", "formStatus", "formThanks", "New message from your portfolio");
+handleForm("auditForm", "auditStatus", "auditThanks", "New site audit request");
 
 applyLanguage(initialLanguage);

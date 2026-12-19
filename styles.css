@@ -338,6 +338,7 @@ main.page > section:first-child { padding-top: 0; }
   height: 48px; border: 0; border-radius: 999px; background: var(--magenta); color: #fff;
   font-weight: 700; cursor: pointer;
 }
+.bot-trap { position: absolute; left: -9999px; }
 .form-status { grid-column: 1 / -1; min-height: 18px; margin: 0; color: #d84cdb; font-size: 13px; }
 
 footer { padding: 70px var(--gutter) 24px; background: var(--dark); color: #fff; }
