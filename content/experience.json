@@ -1,0 +1,146 @@
+{
+  "jobs": [
+    {
+      "company": "Iservices",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "remote",
+      "period": {
+        "en": "Jan 2026 · Mar 2026",
+        "fr": "Jan 2026 · Mar 2026"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    },
+    {
+      "company": "Studena",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "remote",
+      "period": {
+        "en": "Sep 2025 · Jan 2026",
+        "fr": "Sep 2025 · Jan 2026"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    },
+    {
+      "company": "Rapides Services",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "onsite",
+      "period": {
+        "en": "Jul 2025 · Sep 2025",
+        "fr": "Juil 2025 · Sep 2025"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    },
+    {
+      "company": "CyberAfrik",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "remote",
+      "period": {
+        "en": "2024 · 2025",
+        "fr": "2024 · 2025"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    },
+    {
+      "company": "Pal Africa",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "multisite",
+      "period": {
+        "en": "2024 · 2025",
+        "fr": "2024 · 2025"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    },
+    {
+      "company": "ZooCloud · Iwaju Tech",
+      "role": {
+        "en": "Full-stack developer",
+        "fr": "Développeur Fullstack"
+      },
+      "mode": "remote",
+      "period": {
+        "en": "2024",
+        "fr": "2024"
+      },
+      "points": {
+        "en": [
+          "[What you built or improved, with a result]"
+        ],
+        "fr": [
+          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+        ]
+      },
+      "tags": []
+    }
+  ],
+  "education": [
+    {
+      "icon": "🎓",
+      "label": {
+        "en": "Bachelor’s degree · Computer Systems & Software",
+        "fr": "Licence · Système Informatique & Logiciel"
+      }
+    },
+    {
+      "icon": "◉",
+      "label": {
+        "en": "Scientific baccalaureate · Series D",
+        "fr": "Baccalauréat Scientifique · Série D"
+      }
+    }
+  ]
+}

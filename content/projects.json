@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "title": {
+        "en": "Creative workspace",
+        "fr": "Espace créatif"
+      },
+      "category": {
+        "en": "Web platform",
+        "fr": "Plateforme web"
+      },
+      "image": "assets/project-web.jpg",
+      "url": ""
+    },
+    {
+      "title": {
+        "en": "Pulse Finance",
+        "fr": "Pulse Finance"
+      },
+      "category": {
+        "en": "Mobile experience",
+        "fr": "Expérience mobile"
+      },
+      "image": "assets/project-mobile.jpg",
+      "url": ""
+    },
+    {
+      "title": {
+        "en": "SecureFlow",
+        "fr": "SecureFlow"
+      },
+      "category": {
+        "en": "Developer tools",
+        "fr": "Outils développeur"
+      },
+      "image": "assets/project-security.jpg",
+      "url": ""
+    }
+  ]
+}

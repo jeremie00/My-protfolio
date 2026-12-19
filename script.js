@@ -12,7 +12,8 @@ const translations = {
     expEyebrow: "Experience", expTitle: "Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span>",
     expLead: "On-site or remote, for teams in Africa, Europe and the Americas.",
     openTitle: "Open to opportunities", openSub: "Permanent, freelance or contract · 100% remote", cvDownload: "Download my CV",
-    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit", navTraining: "Training", titleTraining: "Jeremie | Training",
+    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
+    emptyProjects: "Projects coming soon.", emptyTestimonials: "Testimonials coming soon.", emptyBlog: "First articles coming soon.", navTraining: "Training", titleTraining: "Jeremie | Training",
     trainEyebrow: "Training", trainTitle: "Learn by building<br><em>real projects.</em>",
     trainLead: "Hands-on courses for developers and teams, built from what I use every day on client projects.",
     fmtOnlineTitle: "Online", fmtOnlineDesc: "Live video sessions in small groups.",
@@ -74,7 +75,8 @@ const translations = {
     expEyebrow: "Parcours", expTitle: "Dev fullstack<br>depuis 5 ans,<br><span>sécurité dans l’ADN.</span>",
     expLead: "En présentiel comme en remote, pour des équipes en Afrique, en Europe et en Amérique.",
     openTitle: "Ouvert aux opportunités", openSub: "CDI, freelance ou mission · 100 % remote", cvDownload: "Télécharger mon CV",
-    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site", navTraining: "Formations", titleTraining: "Jeremie | Formations",
+    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
+    emptyProjects: "Projets bientôt en ligne.", emptyTestimonials: "Témoignages bientôt en ligne.", emptyBlog: "Premiers articles bientôt en ligne.", navTraining: "Formations", titleTraining: "Jeremie | Formations",
     trainEyebrow: "Formations", trainTitle: "Apprendre en construisant<br><em>de vrais projets.</em>",
     trainLead: "Des formations pratiques pour développeurs et équipes, tirées de ce que j’utilise chaque jour sur des projets clients.",
     fmtOnlineTitle: "En ligne", fmtOnlineDesc: "Sessions en direct par visio, en petits groupes.",
@@ -134,44 +136,36 @@ const translations = {
   }
 };
 
-// ---- Experience (home page) ----------------------------------------------
-// Most recent first. "points" are the achievements shown when a card opens:
-// replace the bracketed text with what you did. Leave a list empty to hide it.
-const experience = [
-  { company: "Iservices", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
-    period: { en: "Jan 2026 · Mar 2026", fr: "Jan 2026 · Mar 2026" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
-  { company: "Studena", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
-    period: { en: "Sep 2025 · Jan 2026", fr: "Sep 2025 · Jan 2026" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
-  { company: "Rapides Services", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "onsite",
-    period: { en: "Jul 2025 · Sep 2025", fr: "Juil 2025 · Sep 2025" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
-  { company: "CyberAfrik", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
-    period: { en: "2024 · 2025", fr: "2024 · 2025" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
-  { company: "Pal Africa", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "multisite",
-    period: { en: "2024 · 2025", fr: "2024 · 2025" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] },
-  { company: "ZooCloud · Iwaju Tech", role: { en: "Full-stack developer", fr: "Développeur Fullstack" }, mode: "remote",
-    period: { en: "2024", fr: "2024" },
-    points: { en: ["[What you built or improved, with a result]"], fr: ["[Ce que vous avez construit ou amélioré, avec un résultat]"] }, tags: [] }
-];
+// ---- Editable content ------------------------------------------------------
+// Everything below is loaded from the JSON files in /content. Edit them from
+// the admin page (/admin) or by hand; the site never needs code changes for it.
+const content = {
+  settings: { stats: {}, availability: {} },
+  experience: { jobs: [], education: [] },
+  courses: { courses: [] },
+  projects: { projects: [] },
+  testimonials: { testimonials: [] },
+  blog: { posts: [] }
+};
+
+async function loadContent() {
+  await Promise.all(Object.keys(content).map(async (name) => {
+    try {
+      const response = await fetch(`content/${name}.json`, { cache: "no-cache" });
+      if (response.ok) content[name] = await response.json();
+    } catch (error) {
+      console.warn(`Could not load content/${name}.json`, error);
+    }
+  }));
+}
 
 const workModes = {
   en: { remote: "Remote", onsite: "On-site", multisite: "Multi-site" },
   fr: { remote: "Télétravail", onsite: "Présentiel", multisite: "Multi-sites" }
 };
 
-const education = [
-  { icon: "🎓", label: { en: "Bachelor’s degree · Computer Systems & Software", fr: "Licence · Système Informatique & Logiciel" } },
-  { icon: "◉", label: { en: "Scientific baccalaureate · Series D", fr: "Baccalauréat Scientifique · Série D" } }
-];
-
-// Path to your CV as a PDF, e.g. "assets/cv-jeremie.pdf", and your LinkedIn profile URL.
-// Each button stays hidden while its value is empty.
-const CV_FILE = "";
-const LINKEDIN_URL = "";
+const pick = (value, language) => (value && typeof value === "object" ? value[language] ?? "" : value ?? "");
+const list_ = (value) => (Array.isArray(value) ? value : []);
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -180,24 +174,24 @@ function renderExperience(language) {
   const list = document.getElementById("experienceList");
   if (!list) return;
   const openLabel = language === "fr" ? "Voir le détail" : "Show details";
-  list.innerHTML = experience.map((job, index) => {
-    const points = job.points[language];
+  list.innerHTML = list_(content.experience.jobs).map((job, index) => {
+    const points = list_(pick(job.points, language));
     return `
     <li class="job-card">
       <button class="job-head" type="button" aria-expanded="false" aria-controls="job-${index}">
-        <span class="job-initial" aria-hidden="true">${escapeHtml(job.company.charAt(0))}</span>
+        <span class="job-initial" aria-hidden="true">${escapeHtml(String(job.company || "?").charAt(0))}</span>
         <span class="job-main">
           <strong>${escapeHtml(job.company)}</strong>
-          <small>${escapeHtml(job.role[language])} · ${escapeHtml(workModes[language][job.mode])}</small>
-          <small class="job-period-mobile">${escapeHtml(job.period[language])}</small>
+          <small>${escapeHtml(pick(job.role, language))}${job.mode ? ` · ${escapeHtml(workModes[language][job.mode] || job.mode)}` : ""}</small>
+          <small class="job-period-mobile">${escapeHtml(pick(job.period, language))}</small>
         </span>
-        <span class="job-period">${escapeHtml(job.period[language])}</span>
+        <span class="job-period">${escapeHtml(pick(job.period, language))}</span>
         <span class="job-toggle" aria-hidden="true">+</span>
         <span class="visually-hidden">${openLabel}</span>
       </button>
       <div class="job-details" id="job-${index}" hidden>
         ${points.length ? `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}
-        ${job.tags.length ? `<div class="job-tags">${job.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+        ${list_(job.tags).length ? `<div class="job-tags">${list_(job.tags).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
       </div>
     </li>`;
   }).join("");
@@ -211,13 +205,67 @@ function renderExperience(language) {
     });
   });
 
-  document.getElementById("educationList").innerHTML = education.map((item) =>
-    `<li><span aria-hidden="true">${escapeHtml(item.icon)}</span> ${escapeHtml(item.label[language])}</li>`).join("");
+  document.getElementById("educationList").innerHTML = list_(content.experience.education).map((item) =>
+    `<li><span aria-hidden="true">${escapeHtml(item.icon || "◉")}</span> ${escapeHtml(pick(item.label, language))}</li>`).join("");
 
-  const cvButton = document.getElementById("cvButton");
-  if (CV_FILE) { cvButton.href = CV_FILE; cvButton.hidden = false; }
-  const linkedinButton = document.getElementById("linkedinButton");
-  if (LINKEDIN_URL) { linkedinButton.href = LINKEDIN_URL; linkedinButton.hidden = false; }
+}
+
+// Links, stats and availability from content/settings.json, on every page.
+function applySettings(language) {
+  const settings = content.settings;
+  const links = { email: settings.email ? `mailto:${settings.email}` : "", linkedin: settings.linkedin, github: settings.github, cv: settings.cv };
+  document.querySelectorAll("[data-link]").forEach((element) => {
+    const url = links[element.dataset.link];
+    element.hidden = !url;
+    if (url) element.href = url;
+  });
+  const years = document.getElementById("statYears");
+  if (years) {
+    years.textContent = settings.stats?.years || "";
+    document.getElementById("statProjects").textContent = settings.stats?.projects || "";
+    years.parentElement.hidden = !settings.stats?.years;
+    document.getElementById("statProjects").parentElement.hidden = !settings.stats?.projects;
+  }
+  const availability = document.getElementById("availability");
+  if (availability) {
+    availability.hidden = settings.openToWork === false;
+    document.getElementById("availabilityText").textContent = pick(settings.availability, language);
+  }
+}
+
+function renderProjects(language) {
+  const grid = document.getElementById("projectGrid");
+  if (!grid) return;
+  grid.innerHTML = list_(content.projects.projects).map((project, index) => `
+    <a class="project-card${index === 0 ? " feature" : ""}" href="${escapeHtml(project.url || "index.html#contact")}"${project.url ? ' target="_blank" rel="noopener"' : ""}>
+      ${project.image ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(pick(project.title, language))}">` : ""}
+      <div class="project-meta">
+        <div><span>${escapeHtml(pick(project.category, language))}</span><h3>${escapeHtml(pick(project.title, language))}</h3></div>
+        <b>↗</b>
+      </div>
+    </a>`).join("") || `<p class="empty-state">${escapeHtml(translations[language].emptyProjects)}</p>`;
+}
+
+function renderTestimonials(language) {
+  const grid = document.getElementById("testimonialGrid");
+  if (!grid) return;
+  grid.innerHTML = list_(content.testimonials.testimonials).map((item) => `
+    <figure class="testimonial-card">
+      <blockquote>${escapeHtml(pick(item.quote, language))}</blockquote>
+      <figcaption><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(pick(item.role, language))}</span></figcaption>
+    </figure>`).join("") || `<p class="empty-state">${escapeHtml(translations[language].emptyTestimonials)}</p>`;
+}
+
+function renderBlog(language) {
+  const grid = document.getElementById("blogGrid");
+  if (!grid) return;
+  grid.innerHTML = list_(content.blog.posts).map((post) => `
+    <a class="blog-card" href="${escapeHtml(post.url || "#")}"${post.url ? ' target="_blank" rel="noopener"' : ""}>
+      <span class="blog-date">${escapeHtml(post.date || "")}</span>
+      <h3>${escapeHtml(pick(post.title, language))}</h3>
+      <p>${escapeHtml(pick(post.excerpt, language))}</p>
+      <span class="blog-read">${escapeHtml(translations[language].blogRead)}</span>
+    </a>`).join("") || `<p class="empty-state">${escapeHtml(translations[language].emptyBlog)}</p>`;
 }
 
 // ---- Training catalogue (formations.html) ---------------------------------
@@ -228,83 +276,33 @@ const courseCategories = {
   fr: { all: "Toutes", dev: "Développement", security: "Sécurité", tools: "Outils" }
 };
 const courseLevels = {
-  en: { beginner: "Beginner", intermediate: "Intermediate" },
-  fr: { beginner: "Débutant", intermediate: "Intermédiaire" }
+  en: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" },
+  fr: { beginner: "Débutant", intermediate: "Intermédiaire", advanced: "Avancé" }
 };
-const courses = [
-  {
-    id: "fullstack", category: "dev", level: "intermediate",
-    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
-    title: { en: "Full-stack web app with Spring Boot and Angular", fr: "Application web full-stack avec Spring Boot et Angular" },
-    outcome: { en: "You leave with a working app: REST API, database, Angular front end and login.",
-               fr: "Vous repartez avec une application qui fonctionne : API REST, base de données, front Angular et connexion." },
-    prereq: { en: "Basics of Java and JavaScript.", fr: "Bases de Java et de JavaScript." },
-    modules: {
-      en: ["REST API with Spring Boot", "PostgreSQL with JPA", "Angular and TypeScript front end", "JWT authentication", "Deploy with Docker"],
-      fr: ["API REST avec Spring Boot", "PostgreSQL avec JPA", "Front-end Angular et TypeScript", "Authentification JWT", "Déploiement avec Docker"]
-    }
-  },
-  {
-    id: "security", category: "security", level: "intermediate",
-    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
-    title: { en: "Secure your web application (OWASP Top 10)", fr: "Sécuriser son application web (OWASP Top 10)" },
-    outcome: { en: "You find and fix the most common flaws in your own code.",
-               fr: "Vous trouvez et corrigez les failles les plus courantes dans votre propre code." },
-    prereq: { en: "You already build web apps.", fr: "Vous développez déjà des applications web." },
-    modules: {
-      en: ["SQL injection and XSS", "Authentication and sessions", "Managing secrets", "Security-focused code review", "Testing your API with Postman"],
-      fr: ["Injections SQL et XSS", "Authentification et sessions", "Gestion des secrets", "Revue de code orientée sécurité", "Tester son API avec Postman"]
-    }
-  },
-  {
-    id: "git", category: "tools", level: "beginner",
-    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
-    title: { en: "Git and GitHub for teams", fr: "Git et GitHub en équipe" },
-    outcome: { en: "You work on a shared codebase without losing work or fearing conflicts.",
-               fr: "Vous travaillez à plusieurs sur le même code sans perdre de travail ni craindre les conflits." },
-    prereq: { en: "None.", fr: "Aucun." },
-    modules: {
-      en: ["Commits and branches", "Pull requests and code review", "Resolving conflicts", "First GitHub Actions workflow"],
-      fr: ["Commits et branches", "Pull requests et revue de code", "Résoudre les conflits", "Premier workflow GitHub Actions"]
-    }
-  },
-  {
-    id: "docker", category: "tools", level: "beginner",
-    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
-    title: { en: "Docker for developers", fr: "Docker pour les développeurs" },
-    outcome: { en: "Your project runs the same way on every machine, with one command.",
-               fr: "Votre projet tourne de la même façon sur toutes les machines, en une commande." },
-    prereq: { en: "Comfortable with the command line.", fr: "À l’aise avec la ligne de commande." },
-    modules: {
-      en: ["Images and containers", "Writing a Dockerfile", "Docker Compose for app + database", "Good practices"],
-      fr: ["Images et conteneurs", "Écrire un Dockerfile", "Docker Compose pour l’app et la base", "Bonnes pratiques"]
-    }
-  }
-];
-
 let activeCategory = "all";
 
 function renderCourses(language) {
   const grid = document.getElementById("courseGrid");
   if (!grid) return;
   const t = translations[language];
+  const courses = list_(content.courses.courses);
   const visible = courses.filter((course) => activeCategory === "all" || course.category === activeCategory);
   grid.innerHTML = visible.map((course) => `
     <article class="course-card">
       <div class="course-meta">
-        <span class="course-tag">${escapeHtml(courseCategories[language][course.category])}</span>
-        <span>${escapeHtml(courseLevels[language][course.level])}</span>
-        <span>${escapeHtml(course.duration[language])}</span>
+        <span class="course-tag">${escapeHtml(courseCategories[language][course.category] || "")}</span>
+        <span>${escapeHtml(courseLevels[language][course.level] || "")}</span>
+        <span>${escapeHtml(pick(course.duration, language))}</span>
       </div>
-      <h3>${escapeHtml(course.title[language])}</h3>
-      <p class="course-outcome">${escapeHtml(course.outcome[language])}</p>
-      <p class="course-prereq"><strong>${escapeHtml(t.prereqLabel)}</strong> ${escapeHtml(course.prereq[language])}</p>
+      <h3>${escapeHtml(pick(course.title, language))}</h3>
+      <p class="course-outcome">${escapeHtml(pick(course.outcome, language))}</p>
+      <p class="course-prereq"><strong>${escapeHtml(t.prereqLabel)}</strong> ${escapeHtml(pick(course.prereq, language))}</p>
       <details class="course-program">
-        <summary>${escapeHtml(t.programLabel)} · ${course.modules[language].length} ${escapeHtml(t.modulesLabel)}</summary>
-        <ol>${course.modules[language].map((module) => `<li>${escapeHtml(module)}</li>`).join("")}</ol>
+        <summary>${escapeHtml(t.programLabel)} · ${list_(pick(course.modules, language)).length} ${escapeHtml(t.modulesLabel)}</summary>
+        <ol>${list_(pick(course.modules, language)).map((module) => `<li>${escapeHtml(module)}</li>`).join("")}</ol>
       </details>
       <div class="course-footer">
-        <span class="course-price">${escapeHtml(course.price[language])}</span>
+        <span class="course-price">${escapeHtml(pick(course.price, language))}</span>
         <a class="exp-button primary" href="#interest" data-course="${escapeHtml(course.id)}">${escapeHtml(t.courseCta)} <span aria-hidden="true">↳</span></a>
       </div>
     </article>`).join("");
@@ -315,7 +313,7 @@ function renderCourses(language) {
 
   const select = document.getElementById("interestCourse");
   const current = select.value;
-  select.innerHTML = courses.map((course) => `<option value="${escapeHtml(course.id)}">${escapeHtml(course.title[language])}</option>`).join("")
+  select.innerHTML = courses.map((course) => `<option value="${escapeHtml(course.id)}">${escapeHtml(pick(course.title, language))}</option>`).join("")
     + `<option value="team">${escapeHtml(t.teamOption)}</option>`;
   if (current) select.value = current;
 }
@@ -372,8 +370,12 @@ function applyLanguage(language) {
   document.querySelectorAll(".trust-track span").forEach((span, index) => {
     span.textContent = trustValues[index % trustValues.length];
   });
+  applySettings(language);
   renderExperience(language);
   renderCourses(language);
+  renderProjects(language);
+  renderTestimonials(language);
+  renderBlog(language);
   localStorage.setItem("language", language);
 }
 
@@ -433,10 +435,10 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
 
-// Web3Forms access key (https://web3forms.com). It is meant to sit in front-end code:
-// it only lets the form send messages to the address it was created for.
-// Leave it empty and the forms say plainly that nothing was sent.
-const FORM_ACCESS_KEY = "";
+// The Web3Forms access key (https://web3forms.com) lives in content/settings.json.
+// It is meant to be public: it only lets the form send messages to your address.
+// While it is empty the forms say plainly that nothing was sent.
+
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 
 function handleForm(formId, statusId, notConfiguredKey, subject) {
@@ -448,13 +450,14 @@ function handleForm(formId, statusId, notConfiguredKey, subject) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const dictionary = translations[document.documentElement.lang === "fr" ? "fr" : "en"];
-    if (!FORM_ACCESS_KEY) {
+    const accessKey = content.settings.formAccessKey;
+    if (!accessKey) {
       status.textContent = dictionary[notConfiguredKey];
       return;
     }
 
     const data = new FormData(form);
-    const payload = { access_key: FORM_ACCESS_KEY, subject, from_name: data.get("name") || "Portfolio" };
+    const payload = { access_key: accessKey, subject, from_name: data.get("name") || "Portfolio" };
     for (const [key, value] of data) {
       payload[key] = key in payload && key !== "subject" ? `${payload[key]}, ${value}` : value;
     }
@@ -483,3 +486,4 @@ handleForm("auditForm", "auditStatus", "auditThanks", "New site audit request");
 handleForm("interestForm", "interestStatus", "formThanks", "New training request");
 
 applyLanguage(initialLanguage);
+loadContent().then(() => applyLanguage(document.documentElement.lang === "fr" ? "fr" : "en"));

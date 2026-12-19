@@ -65,26 +65,7 @@
           <h1 data-i18n-html="blogTitle">Notes from<br><em>what I build.</em></h1>
         </div>
       </div>
-      <div class="blog-grid">
-          <a class="blog-card reveal" href="blog.html">
-            <span class="blog-date" data-i18n="blogDate">[Date]</span>
-            <h3 data-i18n="blogPostTitle">[Article title]</h3>
-            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
-            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
-          </a>
-          <a class="blog-card reveal" href="blog.html">
-            <span class="blog-date" data-i18n="blogDate">[Date]</span>
-            <h3 data-i18n="blogPostTitle">[Article title]</h3>
-            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
-            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
-          </a>
-          <a class="blog-card reveal" href="blog.html">
-            <span class="blog-date" data-i18n="blogDate">[Date]</span>
-            <h3 data-i18n="blogPostTitle">[Article title]</h3>
-            <p data-i18n="blogPostExcerpt">[Two-line summary of the article.]</p>
-            <span class="blog-read" data-i18n="blogRead">Read article ↗</span>
-          </a>
-      </div>
+      <div class="blog-grid" id="blogGrid"></div>
     </section>
   </main>
 
@@ -92,9 +73,9 @@
     <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
     <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
     <div class="footer-links">
-      <a href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:hello@example.com">Email</a>
+      <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a data-link="email" href="#" hidden>Email</a>
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Jeremie</span>
