@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Jeremie — full-stack developer building thoughtful digital products.">
+  <title>Jeremie | Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="titleTraining">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Jeremie home">
+        <span class="brand-mark">J</span>
+        <span>Jeremie<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="services.html" data-i18n="navServices">Services</a>
+        <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+        <a class="active" aria-current="page" href="formations.html" data-i18n="navTraining">Training</a>
+        <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="audit.html" data-i18n="navAudit">Site audit</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" class="language-option active" data-language="en">EN</button>
+          <button type="button" class="language-option" data-language="fr">FR</button>
+        </div>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a class="nav-cta" href="index.html#contact"><span data-i18n="startProject">Start a project</span> <span>↗</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="services.html" data-i18n="navServices">Services</a>
+      <a href="portfolio.html" data-i18n="navPortfolio">Portfolio</a>
+      <a class="active" aria-current="page" href="formations.html" data-i18n="navTraining">Training</a>
+      <a href="testimonials.html" data-i18n="navTestimonials">Testimonials</a>
+      <a href="blog.html" data-i18n="navBlog">Blog</a>
+      <a href="audit.html" data-i18n="navAudit">Site audit</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <section class="training-section" id="training">
+      <div class="section-heading page-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="trainEyebrow">Training</p>
+          <h1 data-i18n-html="trainTitle">Learn by building<br><em>real projects.</em></h1>
+        </div>
+        <p data-i18n="trainLead">Hands-on courses for developers and teams, built from what I use every day on client projects.</p>
+      </div>
+
+      <ul class="format-strip reveal">
+        <li><strong data-i18n="fmtOnlineTitle">Online</strong><span data-i18n="fmtOnlineDesc">Live video sessions in small groups.</span></li>
+        <li><strong data-i18n="fmtTeamTitle">For your team</strong><span data-i18n="fmtTeamDesc">A program adapted to your stack, on site or remote.</span></li>
+        <li><strong data-i18n="fmtSoloTitle">One-to-one</strong><span data-i18n="fmtSoloDesc">Coaching on your own project, at your pace.</span></li>
+      </ul>
+
+      <div class="course-filters reveal" role="group" aria-label="Filter" id="courseFilters"></div>
+      <div class="course-grid" id="courseGrid"></div>
+
+      <div class="team-band reveal">
+        <div>
+          <h2 data-i18n="teamBandTitle">Training for a whole team?</h2>
+          <p data-i18n="teamBandDesc">Tell me your stack, your team’s level and your goal. I’ll send a program and a quote for your group.</p>
+        </div>
+        <a class="exp-button primary" href="#interest" data-course="team"><span data-i18n="teamBandCta">Ask for a team program</span> <span aria-hidden="true">↳</span></a>
+      </div>
+
+      <div class="contact-section audit-request reveal" id="interest">
+        <div class="contact-copy">
+          <p class="eyebrow" data-i18n="interestEyebrow">Register your interest</p>
+          <h2 data-i18n-html="interestTitle">Which course<br><em>interests you?</em></h2>
+          <p data-i18n="interestLead">Leave your details. I’ll send you the full program and the next session dates.</p>
+        </div>
+        <form class="contact-form" id="interestForm">
+          <input type="checkbox" name="botcheck" class="bot-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>
+            <span data-i18n="nameLabel">Your name</span>
+            <input type="text" id="interestName" name="name" required>
+          </label>
+          <label>
+            <span data-i18n="emailLabel">Email address</span>
+            <input type="email" id="interestEmail" name="email" required>
+          </label>
+          <label class="full">
+            <span data-i18n="interestCourseLabel">Course</span>
+            <select id="interestCourse" name="course" required></select>
+          </label>
+          <label class="full">
+            <span data-i18n="interestFormatLabel">Preferred format</span>
+            <select id="interestFormat" name="format">
+              <option value="online" data-i18n="fmtOnlineTitle">Online</option>
+              <option value="team" data-i18n="fmtTeamTitle">For your team</option>
+              <option value="solo" data-i18n="fmtSoloTitle">One-to-one</option>
+            </select>
+          </label>
+          <label class="full">
+            <span data-i18n="auditNotesLabel">Anything specific? (optional)</span>
+            <textarea id="interestNotes" name="notes"></textarea>
+          </label>
+          <button type="submit"><span data-i18n="interestSubmit">Send my request</span> <span>↗</span></button>
+          <p class="form-status" id="interestStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#top">Jeremie<span>.</span></a>
+    <p data-i18n="footerRole">Full-stack developer &amp; product builder.</p>
+    <div class="footer-links">
+      <a href="https://github.com/jeremie00" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hello@example.com">Email</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Jeremie</span>
+      <a href="#top" data-i18n="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

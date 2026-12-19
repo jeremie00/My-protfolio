@@ -12,7 +12,18 @@ const translations = {
     expEyebrow: "Experience", expTitle: "Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span>",
     expLead: "On-site or remote, for teams in Africa, Europe and the Americas.",
     openTitle: "Open to opportunities", openSub: "Permanent, freelance or contract · 100% remote", cvDownload: "Download my CV",
-    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
+    navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit", navTraining: "Training", titleTraining: "Jeremie | Training",
+    trainEyebrow: "Training", trainTitle: "Learn by building<br><em>real projects.</em>",
+    trainLead: "Hands-on courses for developers and teams, built from what I use every day on client projects.",
+    fmtOnlineTitle: "Online", fmtOnlineDesc: "Live video sessions in small groups.",
+    fmtTeamTitle: "For your team", fmtTeamDesc: "A program adapted to your stack, on site or remote.",
+    fmtSoloTitle: "One-to-one", fmtSoloDesc: "Coaching on your own project, at your pace.",
+    prereqLabel: "Prerequisites:", programLabel: "Program", modulesLabel: "modules", courseCta: "I’m interested",
+    teamBandTitle: "Training for a whole team?", teamBandDesc: "Tell me your stack, your team’s level and your goal. I’ll send a program and a quote for your group.",
+    teamBandCta: "Ask for a team program", teamOption: "Custom program for a team",
+    interestEyebrow: "Register your interest", interestTitle: "Which course<br><em>interests you?</em>",
+    interestLead: "Leave your details. I’ll send you the full program and the next session dates.",
+    interestCourseLabel: "Course", interestFormatLabel: "Preferred format", interestSubmit: "Send my request",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Testimonials",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Site audit",
     auditEyebrow: "Site audit", auditTitle: "Get your website<br><em>tested.</em>",
@@ -63,7 +74,18 @@ const translations = {
     expEyebrow: "Parcours", expTitle: "Dev fullstack<br>depuis 5 ans,<br><span>sécurité dans l’ADN.</span>",
     expLead: "En présentiel comme en remote, pour des équipes en Afrique, en Europe et en Amérique.",
     openTitle: "Ouvert aux opportunités", openSub: "CDI, freelance ou mission · 100 % remote", cvDownload: "Télécharger mon CV",
-    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
+    navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site", navTraining: "Formations", titleTraining: "Jeremie | Formations",
+    trainEyebrow: "Formations", trainTitle: "Apprendre en construisant<br><em>de vrais projets.</em>",
+    trainLead: "Des formations pratiques pour développeurs et équipes, tirées de ce que j’utilise chaque jour sur des projets clients.",
+    fmtOnlineTitle: "En ligne", fmtOnlineDesc: "Sessions en direct par visio, en petits groupes.",
+    fmtTeamTitle: "Pour votre équipe", fmtTeamDesc: "Un programme adapté à votre stack, sur site ou à distance.",
+    fmtSoloTitle: "Individuel", fmtSoloDesc: "Accompagnement sur votre propre projet, à votre rythme.",
+    prereqLabel: "Prérequis :", programLabel: "Programme", modulesLabel: "modules", courseCta: "Je suis intéressé",
+    teamBandTitle: "Former toute une équipe ?", teamBandDesc: "Dites-moi votre stack, le niveau de l’équipe et votre objectif. Je vous envoie un programme et un devis adaptés à votre groupe.",
+    teamBandCta: "Demander un programme équipe", teamOption: "Programme sur mesure pour une équipe",
+    interestEyebrow: "Manifester son intérêt", interestTitle: "Quelle formation<br><em>vous intéresse ?</em>",
+    interestLead: "Laissez vos coordonnées. Je vous envoie le programme complet et les prochaines dates.",
+    interestCourseLabel: "Formation", interestFormatLabel: "Format souhaité", interestSubmit: "Envoyer ma demande",
     titleServices: "Jeremie | Services", titlePortfolio: "Jeremie | Portfolio", titleTestimonials: "Jeremie | Témoignages",
     titleBlog: "Jeremie | Blog", titleAudit: "Jeremie | Audit de site",
     auditEyebrow: "Audit de site", auditTitle: "Faites tester<br><em>votre site.</em>",
@@ -198,6 +220,121 @@ function renderExperience(language) {
   if (LINKEDIN_URL) { linkedinButton.href = LINKEDIN_URL; linkedinButton.hidden = false; }
 }
 
+// ---- Training catalogue (formations.html) ---------------------------------
+// Suggested courses based on your stack. Change titles and modules freely,
+// and replace the bracketed duration and price with your own.
+const courseCategories = {
+  en: { all: "All", dev: "Development", security: "Security", tools: "Tools" },
+  fr: { all: "Toutes", dev: "Développement", security: "Sécurité", tools: "Outils" }
+};
+const courseLevels = {
+  en: { beginner: "Beginner", intermediate: "Intermediate" },
+  fr: { beginner: "Débutant", intermediate: "Intermédiaire" }
+};
+const courses = [
+  {
+    id: "fullstack", category: "dev", level: "intermediate",
+    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
+    title: { en: "Full-stack web app with Spring Boot and Angular", fr: "Application web full-stack avec Spring Boot et Angular" },
+    outcome: { en: "You leave with a working app: REST API, database, Angular front end and login.",
+               fr: "Vous repartez avec une application qui fonctionne : API REST, base de données, front Angular et connexion." },
+    prereq: { en: "Basics of Java and JavaScript.", fr: "Bases de Java et de JavaScript." },
+    modules: {
+      en: ["REST API with Spring Boot", "PostgreSQL with JPA", "Angular and TypeScript front end", "JWT authentication", "Deploy with Docker"],
+      fr: ["API REST avec Spring Boot", "PostgreSQL avec JPA", "Front-end Angular et TypeScript", "Authentification JWT", "Déploiement avec Docker"]
+    }
+  },
+  {
+    id: "security", category: "security", level: "intermediate",
+    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
+    title: { en: "Secure your web application (OWASP Top 10)", fr: "Sécuriser son application web (OWASP Top 10)" },
+    outcome: { en: "You find and fix the most common flaws in your own code.",
+               fr: "Vous trouvez et corrigez les failles les plus courantes dans votre propre code." },
+    prereq: { en: "You already build web apps.", fr: "Vous développez déjà des applications web." },
+    modules: {
+      en: ["SQL injection and XSS", "Authentication and sessions", "Managing secrets", "Security-focused code review", "Testing your API with Postman"],
+      fr: ["Injections SQL et XSS", "Authentification et sessions", "Gestion des secrets", "Revue de code orientée sécurité", "Tester son API avec Postman"]
+    }
+  },
+  {
+    id: "git", category: "tools", level: "beginner",
+    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
+    title: { en: "Git and GitHub for teams", fr: "Git et GitHub en équipe" },
+    outcome: { en: "You work on a shared codebase without losing work or fearing conflicts.",
+               fr: "Vous travaillez à plusieurs sur le même code sans perdre de travail ni craindre les conflits." },
+    prereq: { en: "None.", fr: "Aucun." },
+    modules: {
+      en: ["Commits and branches", "Pull requests and code review", "Resolving conflicts", "First GitHub Actions workflow"],
+      fr: ["Commits et branches", "Pull requests et revue de code", "Résoudre les conflits", "Premier workflow GitHub Actions"]
+    }
+  },
+  {
+    id: "docker", category: "tools", level: "beginner",
+    duration: { en: "[Duration]", fr: "[Durée]" }, price: { en: "[Price]", fr: "[Prix]" },
+    title: { en: "Docker for developers", fr: "Docker pour les développeurs" },
+    outcome: { en: "Your project runs the same way on every machine, with one command.",
+               fr: "Votre projet tourne de la même façon sur toutes les machines, en une commande." },
+    prereq: { en: "Comfortable with the command line.", fr: "À l’aise avec la ligne de commande." },
+    modules: {
+      en: ["Images and containers", "Writing a Dockerfile", "Docker Compose for app + database", "Good practices"],
+      fr: ["Images et conteneurs", "Écrire un Dockerfile", "Docker Compose pour l’app et la base", "Bonnes pratiques"]
+    }
+  }
+];
+
+let activeCategory = "all";
+
+function renderCourses(language) {
+  const grid = document.getElementById("courseGrid");
+  if (!grid) return;
+  const t = translations[language];
+  const visible = courses.filter((course) => activeCategory === "all" || course.category === activeCategory);
+  grid.innerHTML = visible.map((course) => `
+    <article class="course-card">
+      <div class="course-meta">
+        <span class="course-tag">${escapeHtml(courseCategories[language][course.category])}</span>
+        <span>${escapeHtml(courseLevels[language][course.level])}</span>
+        <span>${escapeHtml(course.duration[language])}</span>
+      </div>
+      <h3>${escapeHtml(course.title[language])}</h3>
+      <p class="course-outcome">${escapeHtml(course.outcome[language])}</p>
+      <p class="course-prereq"><strong>${escapeHtml(t.prereqLabel)}</strong> ${escapeHtml(course.prereq[language])}</p>
+      <details class="course-program">
+        <summary>${escapeHtml(t.programLabel)} · ${course.modules[language].length} ${escapeHtml(t.modulesLabel)}</summary>
+        <ol>${course.modules[language].map((module) => `<li>${escapeHtml(module)}</li>`).join("")}</ol>
+      </details>
+      <div class="course-footer">
+        <span class="course-price">${escapeHtml(course.price[language])}</span>
+        <a class="exp-button primary" href="#interest" data-course="${escapeHtml(course.id)}">${escapeHtml(t.courseCta)} <span aria-hidden="true">↳</span></a>
+      </div>
+    </article>`).join("");
+
+  const filters = document.getElementById("courseFilters");
+  filters.innerHTML = Object.entries(courseCategories[language]).map(([key, label]) =>
+    `<button type="button" class="filter-chip${key === activeCategory ? " active" : ""}" data-category="${key}" aria-pressed="${key === activeCategory}">${escapeHtml(label)}</button>`).join("");
+
+  const select = document.getElementById("interestCourse");
+  const current = select.value;
+  select.innerHTML = courses.map((course) => `<option value="${escapeHtml(course.id)}">${escapeHtml(course.title[language])}</option>`).join("")
+    + `<option value="team">${escapeHtml(t.teamOption)}</option>`;
+  if (current) select.value = current;
+}
+
+document.addEventListener("click", (event) => {
+  const chip = event.target.closest(".filter-chip");
+  if (chip) {
+    activeCategory = chip.dataset.category;
+    renderCourses(document.documentElement.lang === "fr" ? "fr" : "en");
+    return;
+  }
+  const cta = event.target.closest("[data-course]");
+  const select = document.getElementById("interestCourse");
+  if (cta && select) {
+    select.value = cta.dataset.course;
+    if (cta.dataset.course === "team") document.getElementById("interestFormat").value = "team";
+  }
+});
+
 const savedLanguage = localStorage.getItem("language");
 const initialLanguage = savedLanguage === "fr" ? "fr" : "en";
 
@@ -236,6 +373,7 @@ function applyLanguage(language) {
     span.textContent = trustValues[index % trustValues.length];
   });
   renderExperience(language);
+  renderCourses(language);
   localStorage.setItem("language", language);
 }
 
@@ -342,5 +480,6 @@ function handleForm(formId, statusId, notConfiguredKey, subject) {
 }
 handleForm("contactForm", "formStatus", "formThanks", "New message from your portfolio");
 handleForm("auditForm", "auditStatus", "auditThanks", "New site audit request");
+handleForm("interestForm", "interestStatus", "formThanks", "New training request");
 
 applyLanguage(initialLanguage);
