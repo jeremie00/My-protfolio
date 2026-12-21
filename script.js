@@ -222,8 +222,11 @@ function applySettings(language) {
   const links = { email: settings.email ? `mailto:${settings.email}` : "", linkedin: settings.linkedin, github: settings.github, cv: settings.cv };
   document.querySelectorAll("[data-link]").forEach((element) => {
     const url = links[element.dataset.link];
-    element.hidden = !url;
-    if (url) element.href = url;
+    const fallback = element.dataset.fallback;
+    // A link with a fallback stays visible and points there until its URL is set.
+    element.hidden = !url && !fallback;
+    element.href = url || fallback || element.href;
+    if (element.dataset.link === "cv") element.toggleAttribute("download", Boolean(url));
   });
   document.querySelectorAll("[data-stat]").forEach((element) => {
     element.textContent = settings.stats?.[element.dataset.stat] || "";
