@@ -1,145 +1,135 @@
 {
   "jobs": [
     {
-      "company": "Iservices",
+      "company": "JESA West Africa",
       "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
-      },
-      "mode": "remote",
-      "period": {
-        "en": "Jan 2026 · Mar 2026",
-        "fr": "Jan 2026 · Mar 2026"
-      },
-      "points": {
-        "en": [
-          "[What you built or improved, with a result]"
-        ],
-        "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
-        ]
-      },
-      "tags": []
-    },
-    {
-      "company": "Studena",
-      "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
-      },
-      "mode": "remote",
-      "period": {
-        "en": "Sep 2025 · Jan 2026",
-        "fr": "Sep 2025 · Jan 2026"
-      },
-      "points": {
-        "en": [
-          "[What you built or improved, with a result]"
-        ],
-        "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
-        ]
-      },
-      "tags": []
-    },
-    {
-      "company": "Rapides Services",
-      "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
+        "en": "Associate Asset Digitalization Engineer",
+        "fr": "Associate Asset Digitalization Engineer"
       },
       "mode": "onsite",
+      "location": "Abidjan, Côte d’Ivoire",
       "period": {
-        "en": "Jul 2025 · Sep 2025",
-        "fr": "Juil 2025 · Sep 2025"
+        "en": "Feb 2025 · Present",
+        "fr": "Fév 2025 · Aujourd’hui"
       },
       "points": {
         "en": [
-          "[What you built or improved, with a result]"
+          "Write and review technical requirements and supplier specifications for the digitalization projects of a large phosphate mining group in North Africa.",
+          "Design IT/OT convergence solutions: SCADA and IIoT architectures, equipment selection, network flows between industrial and IT systems.",
+          "Coordinate digital solution suppliers to check technical compliance and the integration of deliverables.",
+          "Work with multidisciplinary engineering teams and run safety and quality briefings in line with QHSE rules."
         ],
         "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+          "Rédaction et revue des exigences techniques et des spécifications fournisseurs pour les projets de digitalisation d’un grand groupe minier du secteur phosphate en Afrique du Nord.",
+          "Conception de solutions de convergence IT/OT : architectures SCADA et IIoT, choix des équipements, flux réseau entre systèmes industriels et informatiques.",
+          "Coordination avec les fournisseurs de solutions numériques pour vérifier la conformité technique et l’intégration des livrables.",
+          "Travail avec des équipes d’ingénierie pluridisciplinaires et préparation de « moments sécurité » et « moments qualité » dans le respect des règles QHSE."
         ]
       },
-      "tags": []
+      "tags": [
+        "SCADA",
+        "IIoT",
+        "OPC UA",
+        "IT/OT",
+        "QHSE"
+      ]
     },
     {
-      "company": "CyberAfrik",
+      "company": "VINCI Énergies Afrique de l’Ouest",
       "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
+        "en": "Software Development Intern (final-year project)",
+        "fr": "Stagiaire en développement logiciel (stage de fin d’études)"
       },
-      "mode": "remote",
+      "mode": "onsite",
+      "location": "Casablanca, Maroc",
       "period": {
-        "en": "2024 · 2025",
-        "fr": "2024 · 2025"
+        "en": "Feb 2024 · May 2024",
+        "fr": "Fév 2024 · Mai 2024"
       },
       "points": {
         "en": [
-          "[What you built or improved, with a result]"
+          "Built 3D MEP modelling plugins (mechanical, electrical, plumbing) in a BIM environment.",
+          "Automated geometric calculations to cut manual modelling time."
         ],
         "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+          "Développement de plugins de modélisation 3D MEP (mécanique, électricité, plomberie) dans un environnement BIM.",
+          "Automatisation des calculs géométriques pour réduire le temps de modélisation manuelle."
         ]
       },
-      "tags": []
+      "tags": [
+        "BIM",
+        "3D MEP"
+      ]
     },
     {
-      "company": "Pal Africa",
+      "company": "DATA 24",
       "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
+        "en": "Web Development Intern",
+        "fr": "Stagiaire en développement web"
       },
-      "mode": "multisite",
+      "mode": "onsite",
+      "location": "Casablanca, Maroc",
       "period": {
-        "en": "2024 · 2025",
-        "fr": "2024 · 2025"
+        "en": "Aug 2023",
+        "fr": "Août 2023"
       },
       "points": {
         "en": [
-          "[What you built or improved, with a result]"
+          "Built modules of a sales management application with Angular and Spring Boot.",
+          "Delivered user authentication and product catalogue management in one month."
         ],
         "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
+          "Développement de modules d’une application de gestion commerciale (Angular, Spring Boot).",
+          "Livraison en un mois de l’authentification des utilisateurs et de la gestion du catalogue produits."
         ]
       },
-      "tags": []
-    },
-    {
-      "company": "ZooCloud · Iwaju Tech",
-      "role": {
-        "en": "Full-stack developer",
-        "fr": "Développeur Fullstack"
-      },
-      "mode": "remote",
-      "period": {
-        "en": "2024",
-        "fr": "2024"
-      },
-      "points": {
-        "en": [
-          "[What you built or improved, with a result]"
-        ],
-        "fr": [
-          "[Ce que vous avez construit ou amélioré, avec un résultat]"
-        ]
-      },
-      "tags": []
+      "tags": [
+        "Angular",
+        "Spring Boot"
+      ]
     }
   ],
   "education": [
     {
       "icon": "🎓",
       "label": {
-        "en": "Bachelor’s degree · Computer Systems & Software",
-        "fr": "Licence · Système Informatique & Logiciel"
+        "en": "State Engineering Degree, Computer Engineering · EHTP Casablanca, 2024",
+        "fr": "Diplôme d’Ingénieur d’État, Génie Informatique · EHTP Casablanca, 2024"
+      }
+    },
+    {
+      "icon": "🎓",
+      "label": {
+        "en": "DEUST in Maths, Computer Science and Physics, with honours · FST Mohammedia, 2021",
+        "fr": "DEUST Mathématiques, Informatique, Physique, mention Bien · FST Mohammedia, 2021"
       }
     },
     {
       "icon": "◉",
       "label": {
-        "en": "Scientific baccalaureate · Series D",
-        "fr": "Baccalauréat Scientifique · Série D"
+        "en": "Scientific baccalaureate, series D, highest honours · 2019",
+        "fr": "Baccalauréat Scientifique, série D, mention Très Bien · 2019"
+      }
+    },
+    {
+      "icon": "✓",
+      "label": {
+        "en": "SIEM Masterclass: threat detection and response (Udemy)",
+        "fr": "SIEM Masterclass : détection et réponse aux menaces (Udemy)"
+      }
+    },
+    {
+      "icon": "✓",
+      "label": {
+        "en": "McKinsey Forward Program, Core Skills Certificate (2025)",
+        "fr": "McKinsey Forward Program, Core Skills Certificate (2025)"
+      }
+    },
+    {
+      "icon": "✓",
+      "label": {
+        "en": "Fortinet NSE 1 to 3 (in progress)",
+        "fr": "Fortinet NSE 1 à 3 (en cours)"
       }
     }
   ]

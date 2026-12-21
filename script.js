@@ -9,8 +9,8 @@ const themeIcon = themeButton.querySelector(".theme-icon");
 
 const translations = {
   en: {
-    expEyebrow: "Experience", expTitle: "Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span>",
-    expLead: "On-site or remote, for teams in Africa, Europe and the Americas.",
+    expEyebrow: "Experience", expTitle: "Computer engineer,<br>IT/OT systems,<br><span>security in my DNA.</span>",
+    expLead: "Trained at EHTP Casablanca, I now work in Abidjan on the digitalization of industrial sites.",
     openTitle: "Open to opportunities", openSub: "Permanent, freelance or contract · 100% remote", cvDownload: "Download my CV",
     heroEyebrow: "Hello, I’m", heroRole: "Full-stack Developer",
     heroLead: "I build secure, reliable web applications, from the database to the interface.",
@@ -75,8 +75,8 @@ const translations = {
     pageTitle: "Jeremie | Full-stack Developer", menuOpen: "Open menu", menuClose: "Close menu"
   },
   fr: {
-    expEyebrow: "Parcours", expTitle: "Dev fullstack<br>depuis 5 ans,<br><span>sécurité dans l’ADN.</span>",
-    expLead: "En présentiel comme en remote, pour des équipes en Afrique, en Europe et en Amérique.",
+    expEyebrow: "Parcours", expTitle: "Ingénieur informatique,<br>systèmes IT/OT,<br><span>sécurité dans l’ADN.</span>",
+    expLead: "Formé à l’EHTP de Casablanca, je travaille aujourd’hui à Abidjan sur la digitalisation de sites industriels.",
     openTitle: "Ouvert aux opportunités", openSub: "CDI, freelance ou mission · 100 % remote", cvDownload: "Télécharger mon CV",
     heroEyebrow: "Bonjour, je suis", heroRole: "Développeur Full-stack",
     heroLead: "Je développe des applications web sécurisées et fiables, de la base de données à l’interface.",
@@ -188,7 +188,7 @@ function renderExperience(language) {
         <span class="job-initial" aria-hidden="true">${escapeHtml(String(job.company || "?").charAt(0))}</span>
         <span class="job-main">
           <strong>${escapeHtml(job.company)}</strong>
-          <small>${escapeHtml(pick(job.role, language))}${job.mode ? ` · ${escapeHtml(workModes[language][job.mode] || job.mode)}` : ""}</small>
+          <small>${escapeHtml(pick(job.role, language))}${job.location ? ` · ${escapeHtml(job.location)}` : job.mode ? ` · ${escapeHtml(workModes[language][job.mode] || job.mode)}` : ""}</small>
           <small class="job-period-mobile">${escapeHtml(pick(job.period, language))}</small>
         </span>
         <span class="job-period">${escapeHtml(pick(job.period, language))}</span>

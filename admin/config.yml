@@ -62,6 +62,7 @@ collections:
                 fields:
                   - { name: en, label: English, widget: string }
                   - { name: fr, label: French, widget: string }
+              - { name: location, label: "City, country (shown instead of the work mode)", widget: string, required: false }
               - name: mode
                 label: Work mode
                 widget: select
