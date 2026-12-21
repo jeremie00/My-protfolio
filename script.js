@@ -12,6 +12,9 @@ const translations = {
     expEyebrow: "Experience", expTitle: "Full-stack dev<br>for 5 years,<br><span>security in my DNA.</span>",
     expLead: "On-site or remote, for teams in Africa, Europe and the Americas.",
     openTitle: "Open to opportunities", openSub: "Permanent, freelance or contract · 100% remote", cvDownload: "Download my CV",
+    heroEyebrow: "Hello, I’m", heroRole: "Full-stack Developer",
+    heroLead: "I build secure, reliable web applications, from the database to the interface.",
+    heroWork: "View my work", heroCv: "Download CV", heroYearsLabel: "Years of<br><b>experience</b>", heroProjectsLabel: "Projects delivered",
     navHome: "Home", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Testimonials", navBlog: "Blog", navAudit: "Site audit",
     emptyProjects: "Projects coming soon.", emptyTestimonials: "Testimonials coming soon.", emptyBlog: "First articles coming soon.", navTraining: "Training", titleTraining: "Jeremie | Training",
     trainEyebrow: "Training", trainTitle: "Learn by building<br><em>real projects.</em>",
@@ -75,6 +78,9 @@ const translations = {
     expEyebrow: "Parcours", expTitle: "Dev fullstack<br>depuis 5 ans,<br><span>sécurité dans l’ADN.</span>",
     expLead: "En présentiel comme en remote, pour des équipes en Afrique, en Europe et en Amérique.",
     openTitle: "Ouvert aux opportunités", openSub: "CDI, freelance ou mission · 100 % remote", cvDownload: "Télécharger mon CV",
+    heroEyebrow: "Bonjour, je suis", heroRole: "Développeur Full-stack",
+    heroLead: "Je développe des applications web sécurisées et fiables, de la base de données à l’interface.",
+    heroWork: "Voir mes réalisations", heroCv: "Télécharger mon CV", heroYearsLabel: "Années<br><b>d’expérience</b>", heroProjectsLabel: "Projets livrés",
     navHome: "Accueil", navServices: "Services", navPortfolio: "Portfolio", navTestimonials: "Témoignages", navBlog: "Blog", navAudit: "Audit de site",
     emptyProjects: "Projets bientôt en ligne.", emptyTestimonials: "Témoignages bientôt en ligne.", emptyBlog: "Premiers articles bientôt en ligne.", navTraining: "Formations", titleTraining: "Jeremie | Formations",
     trainEyebrow: "Formations", trainTitle: "Apprendre en construisant<br><em>de vrais projets.</em>",
@@ -218,6 +224,12 @@ function applySettings(language) {
     const url = links[element.dataset.link];
     element.hidden = !url;
     if (url) element.href = url;
+  });
+  document.querySelectorAll("[data-stat]").forEach((element) => {
+    element.textContent = settings.stats?.[element.dataset.stat] || "";
+  });
+  document.querySelectorAll("[data-stat-card]").forEach((card) => {
+    card.hidden = !settings.stats?.[card.dataset.statCard];
   });
   const years = document.getElementById("statYears");
   if (years) {

@@ -59,25 +59,29 @@
 
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hello reveal" data-i18n-html="hello">Hello, I’m <strong>Jeremie</strong> <span>✦</span></p>
-        <h1 id="hero-title" class="reveal" data-i18n-html="heroTitle">I turn ideas into useful <br><em>digital products.</em></h1>
-        <p class="hero-proof reveal" data-i18n="heroProof">Full-stack development · Product design · Creative technology</p>
-      </div>
-      <div class="hero-stage reveal">
-        <span class="stage-arc" aria-hidden="true"></span>
-        <img class="hero-photo" src="assets/portrait.jpg" alt="Portrait of Jeremie">
+      <div class="hero-copy reveal">
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">Hello, I’m</p>
+        <h1 id="hero-title">Jérémie Lassey</h1>
+        <p class="hero-role" data-i18n="heroRole">Full-stack Developer</p>
+        <p class="hero-lead" data-i18n="heroLead">I build secure, reliable web applications, from the database to the interface.</p>
         <div class="hero-actions">
-          <a class="hero-button primary" href="index.html#contact"><span data-i18n="heroPrimary">Let’s work together</span> <span>↗</span></a>
-          <a class="hero-button secondary" href="portfolio.html" data-i18n="heroSecondary">View my work</a>
+          <a class="hero-button primary" href="portfolio.html"><span data-i18n="heroWork">View my work</span> <span aria-hidden="true">↗</span></a>
+          <a class="hero-button" data-link="cv" href="#" download hidden><span data-i18n="heroCv">Download CV</span> <span aria-hidden="true">⤓</span></a>
         </div>
-        <div class="skill-chip left"><span>⌘</span> <b data-i18n="skillFullstack">Full-stack</b></div>
-        <div class="skill-chip right"><span>✦</span> UI/UX</div>
-        <div class="social-orbit" aria-label="Social links">
-          <a data-link="github" href="https://github.com/jeremie00" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
-          <a data-link="email" href="#" aria-label="Email" hidden>@</a>
-          <a data-link="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" hidden>in</a>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img class="hero-photo" src="assets/portrait.jpg" alt="Portrait of Jérémie Lassey">
         </div>
+        <div class="glass-card hero-stat top" data-stat-card="years">
+          <strong data-stat="years">4+</strong>
+          <span data-i18n-html="heroYearsLabel">Years of<br><b>experience</b></span>
+        </div>
+        <div class="glass-card hero-stat bottom" data-stat-card="projects">
+          <span data-i18n="heroProjectsLabel">Projects delivered</span>
+          <strong data-stat="projects">25+</strong>
+        </div>
+        <span class="glass-orb" aria-hidden="true">✦</span>
       </div>
     </section>
     <div class="trust-strip" aria-label="Areas of experience">
